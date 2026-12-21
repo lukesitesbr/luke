@@ -385,7 +385,7 @@ const P=[
  {id:5,c:'Colares',n:'Colar Coração',d:'Pingente de coração com pedra rosa.',t:'coracao',g:'r',p:94.9,grav:1,img:{o:'coracao'},only:'o'},
  {id:6,c:'Brincos',n:'Brinco Gota Safira',d:'Pedra azul em gota com brilhos no topo.',t:'brinco',g:'b',p:89.9,img:{o:'safira'},only:'o'},
  {id:7,c:'Brincos',n:'Argola Média',d:'A argola que vai do trabalho à festa.',t:'argola',g:'w',p:59.9,img:{o:'argola',p:'argola'}},
- {id:8,c:'Brincos',n:'Brinco de Pérola',d:'Pérola sintética com pino firme.',t:'perola',g:'p',p:69.9,tag:'Presente'},
+ {id:8,c:'Colares',n:'Colar Bola Dourada',d:'Corrente veneziana com bola lisa e polida.',t:'colar',g:'w',p:79.9,tag:'Novo',img:{o:'bola'},only:'o',tam:['40 cm','45 cm','50 cm']},
  {id:9,c:'Pulseiras',n:'Pulseira de Pérolas',d:'Pérolas delicadas com fecho regulável.',t:'pulseira',g:'p',p:119.9,img:{o:'perolas',p:'perolas'}},
  {id:10,c:'Alianças',n:'Par de Alianças',d:'Par com gravação dos nomes por dentro.',t:'alianca',g:'w',p:249.9,tag:'Par',aro:1,grav:1,img:{o:'aliancas',p:'aliancas'}}
 ];
@@ -394,14 +394,15 @@ const CATS=['Todas',...new Set(P.map(p=>p.c))];
 let cat='Todas',favs=new Set(),cart=[],gift=false,mode='Entrega',pay='Pix';
 try{const s=JSON.parse(localStorage.getItem('rebeka')||'{}');favs=new Set((s.f||[]).filter(id=>P.some(p=>p.id===id)));cart=(s.c||[]).filter(x=>x&&P.some(p=>p.id===x.id)&&x.q>0&&x.pr>0);gift=!!s.g}catch(e){favs=new Set();cart=[]}
 function save(){try{localStorage.setItem('rebeka',JSON.stringify({f:[...favs],c:cart,g:gift}))}catch(e){}}
-const sel={};P.forEach(p=>sel[p.id]={m:p.only||(p.img?'o':'p'),aro:16,grav:''});
-function price(p){const k=MET[sel[p.id].m].k;return k>1?Math.round(p.p*k)-.1:p.p}
+const sel={};P.forEach(p=>sel[p.id]={m:p.only||(p.img?'o':'p'),aro:16,grav:'',tam:p.tam?p.tam[1]:''});
+function price(p){const k=p.only?1:MET[sel[p.id].m].k;return k>1?Math.round(p.p*k)-.1:p.p}
 function chips(){$('#chips').innerHTML=(favs.size?[...CATS,'Favoritos']:CATS).map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';chips();grid()">${c}</button>`).join('')}
 function card(p){const s=sel[p.id],pr=price(p);return`<article class="card" id="c${p.id}">
  <div class="ph${p.img?' pho':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav ${favs.has(p.id)?'on':''}" aria-label="Favoritar" onclick="fav(${p.id},this)"><svg viewBox="0 0 24 24" fill="${favs.has(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${pic(p,s.m)}</div>
  <div class="bd"><h3>${p.n}</h3><p class="ds">${p.d}</p>
  <div class="met">${Object.entries(MET).filter(([k])=>!p.only||k===p.only).map(([k,v])=>`<button class="${s.m===k?'on':''}" onclick="setM(${p.id},'${k}')"><i style="background:linear-gradient(135deg,${v.c[0]},${v.c[2]})"></i>${v.n}</button>`).join('')}</div>
  ${p.aro?`<label class="opt">Aro <select onchange="sel[${p.id}].aro=+this.value">${[...Array(15)].map((_,i)=>`<option ${12+i===s.aro?'selected':''}>${12+i}</option>`).join('')}</select></label>`:''}
+ ${p.tam?`<label class="opt">Tamanho <select onchange="sel[${p.id}].tam=this.value">${p.tam.map(t=>`<option ${t===s.tam?'selected':''}>${t}</option>`).join('')}</select></label>`:''}
  ${p.grav?`<label class="opt">Gravação <input maxlength="20" placeholder="Ex.: Ana & João" value="${s.grav}" oninput="sel[${p.id}].grav=this.value"></label>`:''}
  <div class="pr"><b>${R(pr)}</b><small>ou 6x de ${R(pr/6)}</small></div>
  <button class="add" onclick="add(${p.id},this)"><span class="sp2"></span><span class="tx2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:inline;vertical-align:-3px;margin-right:6px"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Colocar na sacola</span></button>
@@ -415,8 +416,8 @@ function setM(id,m){sel[id].m=m;const p=P.find(x=>x.id===id),el=$('#c'+id),n=doc
 function fav(id,b){favs.has(id)?favs.delete(id):favs.add(id);const on=favs.has(id);b.classList.toggle('on',on);b.querySelector('svg').setAttribute('fill',on?'currentColor':'none');badge();save();if(cat==='Favoritos'){if(!favs.size)cat='Todas';chips();grid()}else if(favs.size<=1)chips();toast(on?'Guardado nos favoritos ♥':'Tirado dos favoritos')}
 function add(id,b){if(b.classList.contains('ld'))return;const p=P.find(x=>x.id===id),s=sel[id];
  if(p.grav&&p.t==='alianca'&&!s.grav.trim()){const i=b.parentElement.querySelector('input');i.classList.add('err');i.placeholder='Escreva os nomes';setTimeout(()=>i.classList.remove('err'),500);i.focus();toast('Escreva os nomes da gravação');return}
- b.classList.add('ld');setTimeout(()=>{const key=[id,s.m,p.aro?s.aro:'',s.grav].join('|');const f=cart.find(x=>x.k===key);
-  if(f)f.q++;else cart.push({k:key,id,m:s.m,aro:p.aro?s.aro:null,grav:s.grav||'',q:1,pr:price(p)});
+ b.classList.add('ld');setTimeout(()=>{const key=[id,s.m,p.aro?s.aro:'',s.grav,p.tam?s.tam:''].join('|');const f=cart.find(x=>x.k===key);
+  if(f)f.q++;else cart.push({k:key,id,m:s.m,aro:p.aro?s.aro:null,tam:p.tam?s.tam:'',grav:s.grav||'',q:1,pr:price(p)});
   save();cart_ui();b.classList.remove('ld');b.classList.add('dn');b.querySelector('.tx2').innerHTML='✓ Na sacola';
   setTimeout(()=>{b.classList.remove('dn');b.querySelector('.tx2').innerHTML='Colocar na sacola'},1500)},600)}
 function badge(){$('#fc').textContent=favs.size||''}
@@ -424,7 +425,7 @@ function sub(){return cart.reduce((a,x)=>a+x.pr*x.q,0)}
 function disc(){const c=$('#cp').value.trim().toUpperCase(),s=sub();let d=0;if(c==='REBEKA10')d+=s*.1;if(pay==='Pix')d+=(s-d)*.05;return d}
 function cart_ui(){const n=cart.reduce((a,x)=>a+x.q,0),cc=$('#cc');if(cc.textContent!=String(n||'')){cc.textContent=n||'';cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop')}
  $('#cbar').classList.toggle('sh',n>0);$('#cbt').textContent=n+(n>1?' peças na sacola':' peça na sacola');$('#cbv').textContent=R(sub());
- $('#items').innerHTML=n?cart.map((x,i)=>{const p=P.find(y=>y.id===x.id);return`<div class="it"><div class="mini${p.img?' pho':''}">${pic(p,x.m)}</div><div class="nm"><b>${p.n}</b><span>${MET[x.m].n}${x.aro?' · aro '+x.aro:''}${x.grav?' · “'+x.grav.replace(/</g,'')+'”':''}</span><br>${R(x.pr)}</div><div class="q"><button onclick="qt(${i},-1)" aria-label="Menos">−</button><span>${x.q}</span><button onclick="qt(${i},1)" aria-label="Mais">+</button></div></div>`}).join('')+(gift?`<div class="it"><div class="mini">${art('box','o')}</div><div class="nm"><b>Embalagem de presente</b><span>caixinha + cartão</span><br>Grátis</div></div>`:''):'<div class="emp">Sua sacola está vazia.<br>Escolha uma peça e toque em “Colocar na sacola”.</div>';
+ $('#items').innerHTML=n?cart.map((x,i)=>{const p=P.find(y=>y.id===x.id);return`<div class="it"><div class="mini${p.img?' pho':''}">${pic(p,x.m)}</div><div class="nm"><b>${p.n}</b><span>${MET[x.m].n}${x.aro?' · aro '+x.aro:''}${x.tam?' · '+x.tam:''}${x.grav?' · “'+x.grav.replace(/</g,'')+'”':''}</span><br>${R(x.pr)}</div><div class="q"><button onclick="qt(${i},-1)" aria-label="Menos">−</button><span>${x.q}</span><button onclick="qt(${i},1)" aria-label="Mais">+</button></div></div>`}).join('')+(gift?`<div class="it"><div class="mini">${art('box','o')}</div><div class="nm"><b>Embalagem de presente</b><span>caixinha + cartão</span><br>Grátis</div></div>`:''):'<div class="emp">Sua sacola está vazia.<br>Escolha uma peça e toque em “Colocar na sacola”.</div>';
  $('#form').style.display=n?'':'none';
  const s=sub(),d=disc();$('#tots').innerHTML=`<div class="tot"><span>Subtotal</span><span>${R(s)}</span></div>${d?`<div class="tot"><span>Descontos</span><span>− ${R(d)}</span></div>`:''}<div class="tot"><span>${mode==='Entrega'?'Entrega':'Retirada'}</span><span>${mode==='Entrega'?'a combinar':'grátis'}</span></div><div class="tot big"><span>Total</span><span>${R(s-d)}</span></div>`;check()}
 function qt(i,v){cart[i].q+=v;if(cart[i].q<1)cart.splice(i,1);save();cart_ui()}
@@ -434,7 +435,7 @@ segs('#mode',v=>{mode=v;$('#ad').style.display=v==='Entrega'?'':'none'});segs('#
 ['#nm','#ad','#cp'].forEach(s=>$(s).addEventListener('input',cart_ui));
 function sendO(){const miss=check();if(miss.length){(miss[0]==='seu nome'?['#nm']:['#ad']).forEach(s=>{const e=$(s);e.classList.add('err');setTimeout(()=>e.classList.remove('err'),450);e.focus()});return}
  const s=sub(),d=disc();let t='Olá, Rebeka Semi Joias! Quero fazer um pedido:\n\n';
- cart.forEach(x=>{const p=P.find(y=>y.id===x.id);t+=`${x.q}x ${p.n} (${MET[x.m].n}${x.aro?', aro '+x.aro:''}${x.grav?', gravação: '+x.grav:''}) — ${R(x.pr*x.q)}\n`});
+ cart.forEach(x=>{const p=P.find(y=>y.id===x.id);t+=`${x.q}x ${p.n} (${MET[x.m].n}${x.aro?', aro '+x.aro:''}${x.tam?', '+x.tam:''}${x.grav?', gravação: '+x.grav:''}) — ${R(x.pr*x.q)}\n`});
  if(gift)t+='🎁 Com embalagem de presente\n';
  const c=$('#cp').value.trim().toUpperCase();t+=`\nSubtotal: ${R(s)}\n${c==='REBEKA10'?'Cupom: REBEKA10\n':''}${d?'Descontos: − '+R(d)+'\n':''}Total: ${R(s-d)}\n\nNome: ${$('#nm').value.trim()}\n${mode==='Entrega'?'Entrega: '+$('#ad').value.trim():'Vou retirar na loja'}\nPagamento: ${pay}`;wa(t)}
 function openC(){$('#ov').classList.add('on');$('#sheet').classList.add('on');document.documentElement.style.overflow='hidden';cart_ui()}
