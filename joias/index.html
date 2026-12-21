@@ -186,6 +186,72 @@ footer a{color:var(--g2)}
 .hint{font-size:13px;color:#b23a5a;text-align:center;margin-top:8px;min-height:18px}
 .toast{position:fixed;left:50%;top:80px;z-index:60;transform:translate(-50%,-20px);background:var(--d);color:var(--g2);padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:.35s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== tema escuro de luxo (combina com a capa) ===== */
+:root{--bg:#0b0a08;--s1:#14110d;--s2:#1b1712;--ln:#2a241c;--tx:#f2eadc;--mu:#a89a85;--au:#d9a45f;--au2:#f0cf94;--cu:#c98a4b;color-scheme:dark}
+body{background:var(--bg);color:var(--tx)}
+::selection{background:#d9a45f55}
+section{padding:40px 0 8px}
+.kick{color:var(--au)}
+.ttl h2{font-weight:500}.ttl small{color:var(--mu)}
+.chip{background:transparent;border-color:var(--ln);color:var(--tx)}
+.chip.on{background:var(--au);border-color:var(--au);color:#160f08}
+.card{background:var(--s1);border-color:var(--ln);box-shadow:0 1px 0 #ffffff08 inset}
+.card:active{box-shadow:0 16px 34px #000a}
+.ph{background:radial-gradient(circle at 50% 45%,#221c14 0,#0b0a08 78%)}
+.ph::after{content:"";position:absolute;left:18%;right:18%;bottom:9%;height:14px;border-radius:50%;background:radial-gradient(ellipse,#000c,transparent 70%);pointer-events:none}
+.ph.pho::after{display:none}
+.tag{background:#0b0a08cc;color:var(--au2);border:1px solid #d9a45f55;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fav{background:#0b0a08b3;color:#d8cdbb;border:1px solid #ffffff1a}
+.fav.on{color:#ff6b8f}
+.bd h3{font-size:23px}
+.bd .ds{color:var(--mu)}
+.met button{background:transparent;border-color:var(--ln);color:var(--tx)}
+.met button.on{border-color:var(--au);background:#d9a45f14;color:var(--au2)}
+.opt{color:var(--mu)}
+.opt select,.opt input{background:var(--s2);border-color:var(--ln);color:var(--tx)}
+.pr b{color:var(--au2);font-family:"Bodoni Moda",serif;font-weight:500;font-size:25px}
+.pr small{color:var(--mu)}
+.add{background:transparent;border:1px solid var(--au);color:var(--au2)}
+.add:hover{background:#d9a45f1a}
+.add.dn{background:#2d8a5f;border-color:#2d8a5f;color:#fff}
+.gift{background:linear-gradient(140deg,#1d1710,#0f0c09);border:1px solid #d9a45f40}
+.gift p{color:var(--mu)}
+.tg{background:#ffffff1f}.tg.on{background:var(--au)}
+.guide{background:var(--s1);border-color:var(--ln)}
+.guide p{color:var(--mu)}
+.aro b{color:var(--au2)}
+.aro input{accent-color:var(--au)}
+#ai,#al{stroke:#f2eadc}
+.tr{background:var(--s1);border-color:var(--ln)}
+.tr svg{color:var(--au)}.tr span{color:var(--mu)}
+.cup{background:#d9a45f0d;border-color:#d9a45f88}
+.cup b{color:var(--au2)}
+.cup button{background:var(--au);color:#160f08}
+.cup div[style]{color:var(--mu)!important}
+footer{background:#060504;border-top:1px solid var(--ln);color:var(--mu)}
+.cbar{background:#1b1712f2;border:1px solid #d9a45f55;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cbar b{color:var(--au2)}
+.ov{background:#000b}
+.sheet{background:var(--s1);border-top:1px solid var(--ln)}
+.grab{background:#3a3228}
+.x{background:var(--s2);border-color:var(--ln);color:var(--tx)}
+.it{border-color:var(--ln)}
+.it .mini{background:#0b0a08}
+.it .nm span{color:var(--mu)}
+.q button{background:var(--s2);border-color:var(--ln);color:var(--tx)}
+.emp{color:var(--mu)}
+.lbl{color:var(--mu)}
+.seg button{background:var(--s2);border-color:var(--ln);color:var(--tx)}
+.seg button.on{background:var(--au);border-color:var(--au);color:#160f08}
+.fld{background:var(--s2);border-color:var(--ln);color:var(--tx)}
+.fld::placeholder,.opt input::placeholder{color:#7d7160}
+.tot{color:var(--tx)}.tot.big{color:var(--au2)}
+.send.dis{background:#3a3a36;color:#8d8a82}
+.hint{color:#ff8fa8}
+.toast{background:#1b1712;border:1px solid #d9a45f55;color:var(--au2)}
+/* divisor dourado entre seções */
+section+section .wrap::before{content:"";display:block;height:1px;margin:0 0 36px;background:linear-gradient(90deg,transparent,#d9a45f55,transparent)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
@@ -224,7 +290,7 @@ footer a{color:var(--g2)}
     <h3>Vai dar de presente?</h3>
     <p>A peça vai numa caixinha com laço e um cartão escrito à mão.</p>
     <div class="sw"><button class="tg" id="gt" aria-label="Embalagem de presente" onclick="gift=!gift;this.classList.toggle('on',gift);save();cart_ui()"></button><span>Quero embalagem de presente <b style="color:var(--g2)">grátis</b></span></div>
-    <svg class="gb" viewBox="0 0 120 120"><rect x="16" y="50" width="88" height="62" rx="6" fill="#c8a052"/><rect x="10" y="38" width="100" height="20" rx="5" fill="#ecd497"/><rect x="54" y="38" width="12" height="74" fill="#0b221c"/><path d="M60 38c-10-22-34-18-26-4 4 6 18 5 26 4zM60 38c10-22 34-18 26-4-4 6-18 5-26 4z" fill="none" stroke="#ecd497" stroke-width="7"/></svg>
+    <svg class="gb" viewBox="0 0 120 120"><rect x="16" y="50" width="88" height="62" rx="6" fill="#c8a052"/><rect x="10" y="38" width="100" height="20" rx="5" fill="#ecd497"/><rect x="54" y="38" width="12" height="74" fill="#3a2d1f"/><path d="M60 38c-10-22-34-18-26-4 4 6 18 5 26 4zM60 38c10-22 34-18 26-4-4 6-18 5-26 4z" fill="none" stroke="#ecd497" stroke-width="7"/></svg>
   </div>
   <div class="box guide">
     <h3>Qual é o seu aro?</h3>
@@ -291,7 +357,7 @@ $('#ft').textContent='Rua das Pedras, 88 · Centro · Seg a Sáb, 9h às 19h';
 // sparkles
 for(let i=0;i<8;i++){const s=document.createElement('i');s.className='sp';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';$('#hero').appendChild(s)}
 // metals
-const MET={p:{n:'Prata 925',c:['#ffffff','#d9dee4','#8f9aa6','#f3f5f8'],k:1},o:{n:'Ouro 18k',c:['#fff3c4','#e6c06a','#a87a28','#f4d98e'],k:1.35}};
+const MET={p:{n:'Prata 925',c:['#ffffff','#d9dee4','#8f9aa6','#f3f5f8'],k:1},o:{n:'Banhado a ouro',c:['#fff3c4','#e6c06a','#a87a28','#f4d98e'],k:1.35}};
 let gid=0;
 function grad(m){const id='m'+(gid++),c=MET[m].c;return[id,`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".4" stop-color="${c[1]}"/><stop offset=".75" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>`]}
 const GEM={w:['#ffffff','#bfe9ff'],g:['#b9ffd9','#1e9e62'],r:['#ffd0dc','#c2185b'],b:['#cfe3ff','#2f5fd0'],p:['#ffffff','#e8e2d6']};
@@ -306,7 +372,7 @@ function art(type,m,gem){const[a,da]=grad(m),[b,db]=gemG(gem||'w');const d=`<def
  if(type==='perola')s=[38,82].map(x=>`<path d="M${x} 20v14" stroke="url(#${a})" stroke-width="3"/><circle cx="${x}" cy="20" r="5" fill="url(#${a})"/><circle cx="${x}" cy="56" r="20" fill="url(#${b})"/>`).join('');
  if(type==='pulseira')s=`<ellipse cx="60" cy="62" rx="48" ry="30" fill="none" stroke="url(#${a})" stroke-width="5"/>`+[...Array(9)].map((_,i)=>{const t=Math.PI*(.15+i*.0875)*2,x=60+48*Math.cos(t),y=62+30*Math.sin(t);return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%2?4:6}" fill="url(#${i%2?a:b})"/>`}).join('');
  if(type==='alianca')s=`<ellipse cx="44" cy="64" rx="30" ry="30" fill="none" stroke="url(#${a})" stroke-width="11"/><ellipse cx="78" cy="58" rx="28" ry="28" fill="none" stroke="url(#${a})" stroke-width="9"/><ellipse cx="44" cy="64" rx="30" ry="30" fill="none" stroke="#ffffff90" stroke-width="2" stroke-dasharray="30 200" transform="rotate(-140 44 64)"/>`;
- if(type==='box')s=`<rect x="22" y="56" width="76" height="52" rx="5" fill="#123a2f"/><rect x="16" y="44" width="88" height="18" rx="4" fill="#1d5444"/><rect x="55" y="44" width="10" height="64" fill="url(#${a})"/><path d="M60 44c-8-18-28-15-21-3 3 5 15 4 21 3zM60 44c8-18 28-15 21-3-3 5-15 4-21 3z" fill="none" stroke="url(#${a})" stroke-width="5"/>`;
+ if(type==='box')s=`<rect x="22" y="56" width="76" height="52" rx="5" fill="#2a2118"/><rect x="16" y="44" width="88" height="18" rx="4" fill="#3a2d1f"/><rect x="55" y="44" width="10" height="64" fill="url(#${a})"/><path d="M60 44c-8-18-28-15-21-3 3 5 15 4 21 3zM60 44c8-18 28-15 21-3-3 5-15 4-21 3z" fill="none" stroke="url(#${a})" stroke-width="5"/>`;
  return`<svg viewBox="0 0 120 120">${d}${s}</svg>`}
 // produtos
 const P=[
@@ -329,7 +395,7 @@ let cat='Todas',favs=new Set(),cart=[],gift=false,mode='Entrega',pay='Pix';
 try{const s=JSON.parse(localStorage.getItem('rebeka')||'{}');favs=new Set(s.f||[]);cart=s.c||[];gift=!!s.g}catch(e){}
 function save(){try{localStorage.setItem('rebeka',JSON.stringify({f:[...favs],c:cart,g:gift}))}catch(e){}}
 const sel={};P.forEach(p=>sel[p.id]={m:p.img?'o':'p',aro:16,grav:''});
-function price(p){return Math.round(p.p*MET[sel[p.id].m].k*10)/10-(MET[sel[p.id].m].k>1?.1:0)}
+function price(p){const k=MET[sel[p.id].m].k;return k>1?Math.round(p.p*k)-.1:p.p}
 function chips(){$('#chips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';chips();grid()">${c}</button>`).join('')}
 function card(p){const s=sel[p.id],pr=price(p);return`<article class="card" id="c${p.id}">
  <div class="ph${p.img?' pho':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav ${favs.has(p.id)?'on':''}" aria-label="Favoritar" onclick="fav(${p.id},this)"><svg viewBox="0 0 24 24" fill="${favs.has(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${pic(p,s.m)}</div>
@@ -338,7 +404,7 @@ function card(p){const s=sel[p.id],pr=price(p);return`<article class="card" id="
  ${p.aro?`<label class="opt">Aro <select onchange="sel[${p.id}].aro=+this.value">${[...Array(15)].map((_,i)=>`<option ${12+i===s.aro?'selected':''}>${12+i}</option>`).join('')}</select></label>`:''}
  ${p.grav?`<label class="opt">Gravação <input maxlength="20" placeholder="Ex.: Ana & João" value="${s.grav}" oninput="sel[${p.id}].grav=this.value"></label>`:''}
  <div class="pr"><b>${R(pr)}</b><small>ou 6x de ${R(pr/6)}</small></div>
- <button class="add" onclick="add(${p.id},this)"><span class="sp2"></span><span class="tx2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-3px;margin-right:6px"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Colocar na sacola</span></button>
+ <button class="add" onclick="add(${p.id},this)"><span class="sp2"></span><span class="tx2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:inline;vertical-align:-3px;margin-right:6px"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Colocar na sacola</span></button>
  </div></article>`}
 let io;
 function grid(){const L=P.filter(p=>cat==='Todas'||p.c===cat);$('#grid').innerHTML=L.map(card).join('');$('#cnt').textContent=L.length+' peças';
