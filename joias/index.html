@@ -51,11 +51,10 @@ svg{display:block}
 .stage{flex:1 1 300px;display:grid;place-items:center;min-height:320px;position:relative}
 .glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#ecd49740,transparent 65%);animation:br 4s ease-in-out infinite}
 @keyframes br{50%{transform:scale(1.15);opacity:.6}}
-.ring3d{width:min(300px,80vw);height:auto;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 26px 30px #0008)}
+.ring3d{width:min(340px,86vw);height:auto;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 26px 30px #0008)}
 @keyframes fl{50%{transform:translateY(-12px) rotate(-3deg)}}
-.ring3d .band{transform-origin:150px 190px;animation:sp 6s linear infinite}
-@keyframes sp{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
-.ring3d .shine{animation:sh 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.tw{position:absolute;width:26px;height:26px;background:radial-gradient(circle,#fff 0 12%,transparent 13%),linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat;border-radius:50%;opacity:0;animation:sh 2.6s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff)}
+.t1{left:52%;top:20%}.t2{left:34%;top:34%;animation-delay:.9s!important;width:18px;height:18px}.t3{left:62%;top:40%;animation-delay:1.7s!important;width:16px;height:16px}
 @keyframes sh{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .sp{position:absolute;width:6px;height:6px;background:var(--g2);transform:rotate(45deg);opacity:0;animation:tw 4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.9;transform:rotate(45deg) scale(1.5)}}
@@ -75,6 +74,12 @@ section{padding:44px 0 8px}
 .card:active{transform:translateY(-3px);box-shadow:0 14px 30px #0b221c1f}
 .ph{position:relative;aspect-ratio:1/0.86;background:radial-gradient(circle at 50% 42%,#fffaf0 0,#efe7d6 70%);display:grid;place-items:center}
 .ph svg{width:70%;height:auto;transition:transform .5s}
+.ph.pho{background:radial-gradient(circle at 50% 45%,#1b1a17 0,#000 75%)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s}
+.card:hover .ph img{transform:scale(1.05)}
+.it .mini img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.it .mini.pho{background:#000}
+.slv{filter:grayscale(1) brightness(1.12) contrast(1.08)}
 .card:hover .ph svg{transform:scale(1.05) rotate(-2deg)}
 .tag{position:absolute;top:12px;left:12px;background:var(--e);color:var(--g2);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
 .fav{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffd9;display:grid;place-items:center;color:#9aa39f}
@@ -194,21 +199,7 @@ footer a{color:var(--g2)}
   </div>
   <div class="stage">
     <div class="glow"></div>
-    <svg class="ring3d" viewBox="0 0 300 300" aria-hidden="true">
-      <defs>
-        <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#e6c06a"/><stop offset=".7" stop-color="#a87a28"/><stop offset="1" stop-color="#f4d98e"/></linearGradient>
-        <linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cdefff"/><stop offset="1" stop-color="#7fc4e6"/></linearGradient>
-      </defs>
-      <g class="band">
-        <ellipse cx="150" cy="190" rx="86" ry="86" fill="none" stroke="url(#hg)" stroke-width="22"/>
-        <ellipse cx="150" cy="190" rx="86" ry="86" fill="none" stroke="#fff8" stroke-width="3" stroke-dasharray="60 400" transform="rotate(-120 150 190)"/>
-      </g>
-      <path d="M128 110l22-14 22 14-8 8h-28z" fill="url(#hg)"/>
-      <path d="M118 74l32-26 32 26-32 40z" fill="url(#hd)" stroke="#e6f7ff" stroke-width="1.5"/>
-      <path d="M118 74h64M136 74l14-26 14 26M136 74l14 40 14-40" fill="none" stroke="#ffffffaa" stroke-width="1.2"/>
-      <path class="shine" d="M200 52l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#fff"/>
-      <path class="shine" style="animation-delay:1.2s" d="M104 96l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff"/>
-    </svg>
+    <img class="ring3d" src="img/hero.webp" alt="Anel de ouro com pedra brilhante" width="720" height="720"><i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i>
   </div>
 </div></div>
 
@@ -309,9 +300,11 @@ function art(type,m,gem){const[a,da]=grad(m),[b,db]=gemG(gem||'w');const d=`<def
  return`<svg viewBox="0 0 120 120">${d}${s}</svg>`}
 // produtos
 const P=[
- {id:1,c:'Anéis',n:'Anel Gota de Luz',d:'Zircônia lapidada que brilha de longe.',t:'anel',g:'w',p:89.9,tag:'Mais vendido',aro:1},
- {id:2,c:'Anéis',n:'Solitário Clássico',d:'O anel de pedido que nunca sai de moda.',t:'solitario',g:'w',p:129.9,aro:1},
- {id:3,c:'Anéis',n:'Anel Esmeralda',d:'Pedra verde que combina com tudo.',t:'anel',g:'g',p:109.9,tag:'Novo',aro:1},
+ {id:1,c:'Anéis',n:'Anel Brilho Eterno',d:'Pedra central com cravejado nas laterais.',t:'anel',g:'w',p:119.9,tag:'Mais vendido',aro:1,img:{o:'a1',p:'a4'}},
+ {id:2,c:'Anéis',n:'Solitário Clássico',d:'Quatro garras e aro liso. O anel de pedido.',t:'solitario',g:'w',p:99.9,aro:1,img:{o:'a3',p:'a3'}},
+ {id:11,c:'Anéis',n:'Solitário Imperial',d:'Seis garras que deixam a pedra mais alta.',t:'solitario',g:'w',p:109.9,tag:'Novo',aro:1,img:{o:'a5',p:'a5'}},
+ {id:12,c:'Anéis',n:'Anel Princesa',d:'Pedra grande, seis garras e aro cravejado.',t:'anel',g:'w',p:139.9,aro:1,img:{o:'a2',p:'a2'}},
+ {id:3,c:'Anéis',n:'Anel Esmeralda',d:'Pedra verde que combina com tudo.',t:'anel',g:'g',p:109.9,aro:1},
  {id:4,c:'Colares',n:'Colar Ponto de Luz',d:'Corrente fina com pingente de cristal.',t:'colar',g:'w',p:99.9,tag:'Mais vendido'},
  {id:5,c:'Colares',n:'Colar Coração',d:'Pingente de coração com pedra rosa.',t:'coracao',g:'r',p:94.9,grav:1},
  {id:6,c:'Brincos',n:'Brinco Gota Safira',d:'Leve, elegante e com pedra azul.',t:'brinco',g:'b',p:79.9},
@@ -320,15 +313,16 @@ const P=[
  {id:9,c:'Pulseiras',n:'Pulseira Riviera',d:'Cristais em toda a volta do pulso.',t:'pulseira',g:'w',p:119.9},
  {id:10,c:'Alianças',n:'Par de Alianças',d:'Par com gravação dos nomes por dentro.',t:'alianca',g:'w',p:249.9,tag:'Par',aro:1,grav:1}
 ];
+function pic(p,m){if(!p.img)return art(p.t,m,p.g);const f=p.img[m],slv=m==='p'&&f===p.img.o;return`<img src="img/${f}.jpg" alt="${p.n}" loading="lazy" class="${slv?'slv':''}">`}
 const CATS=['Todas',...new Set(P.map(p=>p.c))];
 let cat='Todas',favs=new Set(),cart=[],gift=false,mode='Entrega',pay='Pix';
 try{const s=JSON.parse(localStorage.getItem('rebeka')||'{}');favs=new Set(s.f||[]);cart=s.c||[];gift=!!s.g}catch(e){}
 function save(){try{localStorage.setItem('rebeka',JSON.stringify({f:[...favs],c:cart,g:gift}))}catch(e){}}
-const sel={};P.forEach(p=>sel[p.id]={m:'p',aro:16,grav:''});
+const sel={};P.forEach(p=>sel[p.id]={m:p.img?'o':'p',aro:16,grav:''});
 function price(p){return Math.round(p.p*MET[sel[p.id].m].k*10)/10-(MET[sel[p.id].m].k>1?.1:0)}
 function chips(){$('#chips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';chips();grid()">${c}</button>`).join('')}
 function card(p){const s=sel[p.id],pr=price(p);return`<article class="card" id="c${p.id}">
- <div class="ph">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav ${favs.has(p.id)?'on':''}" aria-label="Favoritar" onclick="fav(${p.id},this)"><svg viewBox="0 0 24 24" fill="${favs.has(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${art(p.t,s.m,p.g)}</div>
+ <div class="ph${p.img?' pho':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav ${favs.has(p.id)?'on':''}" aria-label="Favoritar" onclick="fav(${p.id},this)"><svg viewBox="0 0 24 24" fill="${favs.has(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${pic(p,s.m)}</div>
  <div class="bd"><h3>${p.n}</h3><p class="ds">${p.d}</p>
  <div class="met">${Object.entries(MET).map(([k,v])=>`<button class="${s.m===k?'on':''}" onclick="setM(${p.id},'${k}')"><i style="background:linear-gradient(135deg,${v.c[0]},${v.c[2]})"></i>${v.n}</button>`).join('')}</div>
  ${p.aro?`<label class="opt">Aro <select onchange="sel[${p.id}].aro=+this.value">${[...Array(15)].map((_,i)=>`<option ${12+i===s.aro?'selected':''}>${12+i}</option>`).join('')}</select></label>`:''}
@@ -353,7 +347,7 @@ function sub(){return cart.reduce((a,x)=>a+x.pr*x.q,0)}
 function disc(){const c=$('#cp').value.trim().toUpperCase(),s=sub();let d=0;if(c==='REBEKA10')d+=s*.1;if(pay==='Pix')d+=(s-d)*.05;return d}
 function cart_ui(){const n=cart.reduce((a,x)=>a+x.q,0),cc=$('#cc');if(cc.textContent!=String(n||'')){cc.textContent=n||'';cc.classList.remove('pop');void cc.offsetWidth;cc.classList.add('pop')}
  $('#cbar').classList.toggle('sh',n>0);$('#cbt').textContent=n+(n>1?' peças na sacola':' peça na sacola');$('#cbv').textContent=R(sub());
- $('#items').innerHTML=n?cart.map((x,i)=>{const p=P.find(y=>y.id===x.id);return`<div class="it"><div class="mini">${art(p.t,x.m,p.g)}</div><div class="nm"><b>${p.n}</b><span>${MET[x.m].n}${x.aro?' · aro '+x.aro:''}${x.grav?' · “'+x.grav.replace(/</g,'')+'”':''}</span><br>${R(x.pr)}</div><div class="q"><button onclick="qt(${i},-1)" aria-label="Menos">−</button><span>${x.q}</span><button onclick="qt(${i},1)" aria-label="Mais">+</button></div></div>`}).join('')+(gift?`<div class="it"><div class="mini">${art('box','o')}</div><div class="nm"><b>Embalagem de presente</b><span>caixinha + cartão</span><br>Grátis</div></div>`:''):'<div class="emp">Sua sacola está vazia.<br>Escolha uma peça e toque em “Colocar na sacola”.</div>';
+ $('#items').innerHTML=n?cart.map((x,i)=>{const p=P.find(y=>y.id===x.id);return`<div class="it"><div class="mini${p.img?' pho':''}">${pic(p,x.m)}</div><div class="nm"><b>${p.n}</b><span>${MET[x.m].n}${x.aro?' · aro '+x.aro:''}${x.grav?' · “'+x.grav.replace(/</g,'')+'”':''}</span><br>${R(x.pr)}</div><div class="q"><button onclick="qt(${i},-1)" aria-label="Menos">−</button><span>${x.q}</span><button onclick="qt(${i},1)" aria-label="Mais">+</button></div></div>`}).join('')+(gift?`<div class="it"><div class="mini">${art('box','o')}</div><div class="nm"><b>Embalagem de presente</b><span>caixinha + cartão</span><br>Grátis</div></div>`:''):'<div class="emp">Sua sacola está vazia.<br>Escolha uma peça e toque em “Colocar na sacola”.</div>';
  $('#form').style.display=n?'':'none';
  const s=sub(),d=disc();$('#tots').innerHTML=`<div class="tot"><span>Subtotal</span><span>${R(s)}</span></div>${d?`<div class="tot"><span>Descontos</span><span>− ${R(d)}</span></div>`:''}<div class="tot"><span>${mode==='Entrega'?'Entrega':'Retirada'}</span><span>${mode==='Entrega'?'a combinar':'grátis'}</span></div><div class="tot big"><span>Total</span><span>${R(s-d)}</span></div>`;check()}
 function qt(i,v){cart[i].q+=v;if(cart[i].q<1)cart.splice(i,1);save();cart_ui()}
