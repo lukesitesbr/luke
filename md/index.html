@@ -6,11 +6,11 @@
 <title>MD Variedades</title>
 <meta name="claude:search" content="Site da loja MD Variedades em amarelo e preto: bolsas, maquiagem, acessórios, perfumes, unhas e utilidades, busca, categorias, achadinhos por preço, monte seu kit presente, sacola com entrega ou retirada e pedido pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--y:#ffd400;--y2:#ffe866;--k:#0b0b0b;--k2:#161616;--card:#1c1c1c;--line:#2c2c2c;--w:#fff;--soft:#b5b5b5;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:16px/1.5 Nunito,system-ui,sans-serif;background:var(--k);color:var(--w);overflow-x:clip;padding-bottom:96px}
+body{margin:0;font:16px/1.5 Nunito,system-ui,sans-serif;background:var(--k) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");color:var(--w);overflow-x:clip;padding-bottom:96px}
 h1,h2,h3,.logo{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;line-height:1.02;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button svg,a svg{flex:none}
@@ -46,6 +46,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .art .md{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);font-family:'Baloo 2';font-weight:800;font-size:min(110px,26vw);color:var(--k);line-height:1}
 .fly{position:absolute;width:min(92px,22vw);animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 10px 12px #0008)}
 @keyframes bob{50%{transform:translateY(-12px) rotate(var(--r,6deg))}}
+/* toque de vida real */
+.hand{font-family:Caveat,cursive;font-weight:700}
+.note{position:absolute;z-index:2;background:#fff8c4;color:#2a2400;font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1.05;padding:10px 14px 12px;box-shadow:0 8px 18px #0007;transform:rotate(-5deg)}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;margin-left:-27px;background:#ffd400aa;transform:rotate(3deg)}
+.hero{background:none!important}
+.art .sun{box-shadow:none!important}
+.hl{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}
+.hl::-webkit-scrollbar{display:none}
+.hl button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;width:74px;font-weight:700;font-size:13px}
+.hl i{width:68px;height:68px;border-radius:50%;padding:3px;background:conic-gradient(var(--y),#ff9f1c,var(--y));display:grid;place-items:center}
+.hl i span{width:100%;height:100%;border-radius:50%;background:var(--k);border:3px solid var(--k);display:grid;place-items:center;overflow:hidden}
+.hl i svg{width:44px;height:44px}
+.hl button[aria-pressed=true] i{background:#fff}
+.recado{position:relative;background:#fff;color:#1b1b1b;border-radius:4px;padding:20px 20px 22px;transform:rotate(-1deg);box-shadow:0 12px 26px #0008;max-width:560px}
+.recado::before{content:"";position:absolute;top:-10px;left:28px;width:70px;height:20px;background:#ffd400cc;transform:rotate(-6deg)}
+.recado p{font-family:Caveat,cursive;font-weight:700;font-size:26px;line-height:1.15;margin:0}
+.recado small{display:block;margin-top:8px;font-family:Caveat,cursive;font-size:22px;color:#7a6a00}
+.front{display:block;width:100%;max-width:560px;height:auto;margin:22px 0 4px}
 /* seções */
 .sec{padding:42px 0}
 .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -79,6 +97,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .add{width:42px;height:42px;border-radius:12px;border:0;background:var(--y);color:var(--k);display:grid;place-items:center;font-size:24px;font-weight:800;transition:background .2s,transform .2s}
 .add.ok{background:#22c55e;color:#fff;transform:rotate(360deg)}
 .empty{color:var(--soft);padding:16px 0}
+/* cartões com cara de foto colada */
+.card{background:#fff!important;color:#151515;border:0!important;border-radius:5px!important;padding:8px 8px 0;overflow:visible!important;transform:rotate(var(--rt,0deg));box-shadow:0 10px 20px #000a}
+.card:hover{transform:rotate(0) translateY(-4px)!important}
+.card::before{content:"";position:absolute;top:-9px;left:50%;width:58px;height:18px;margin-left:-29px;background:#ffd400b3;transform:rotate(-4deg);z-index:3}
+.card .pic{border-radius:3px;background:#f3eee2!important}
+.card h3{color:#151515}.card small{color:#6b6b6b!important}
+.card .pr{white-space:nowrap;font-size:23px!important;position:relative;background:var(--y);color:#151515;font-family:Caveat,cursive;font-size:25px;line-height:1;padding:3px 10px 3px 18px;border-radius:4px 10px 10px 4px}
+.card .pr::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #0003}
+.card .add{background:#151515;color:var(--y)}
+.card .fav{background:#ffffffd9;color:#151515}
+.card .tag{background:#151515;color:var(--y);font-family:Caveat,cursive;font-size:17px;text-transform:none;font-weight:700;padding:0 10px;top:14px;left:14px}
 /* kit */
 .kit{background:var(--y);color:var(--k);border-radius:28px;padding:20px;display:grid;gap:18px}
 @media(min-width:820px){.kit{grid-template-columns:.9fr 1.1fr;align-items:start}}
@@ -158,7 +187,7 @@ textarea.f{min-height:64px;resize:vertical}
 </style>
 </head>
 <body>
-<div class="tape" aria-hidden="true"><div>★ Achadinhos a partir de R$ 5 ★ Kits de presente ★ Novidades toda semana ★ Pedido pelo WhatsApp ★ Achadinhos a partir de R$ 5 ★ Kits de presente ★ Novidades toda semana ★ Pedido pelo WhatsApp&nbsp;</div></div>
+<div class="tape" aria-hidden="true"><div>♥ chegou novidade essa semana ♥ separa pelo zap e retira na loja ♥ a gente leva até você ♥ pix, cartão e dinheiro ♥ chegou novidade essa semana ♥ separa pelo zap e retira na loja ♥ a gente leva até você ♥ pix, cartão e dinheiro&nbsp;</div></div>
 <header class="top"><div class="wrap">
   <div class="logo"><i>MD</i>Variedades</div>
   <div class="ib"><button type="button" id="favB" aria-label="Favoritos">__HEART__<b id="favN"></b></button><button type="button" id="bagB" aria-label="Sacola">__BAG__<b id="bagN"></b></button></div>
@@ -168,15 +197,16 @@ textarea.f{min-height:64px;resize:vertical}
   <div class="tx">
     <span class="pill">De tudo um pouco ✨</span>
     <h1>Achou, <em>amou, levou.</em></h1>
-    <p>Bolsas, maquiagem, acessórios, perfumes e muito mais, com precinho bom. Escolha aqui e peça pelo WhatsApp.</p>
+    <p>Bolsa, make, brinco, presentinho… se é coisinha boa, tem na MD. Escolhe aqui e chama a gente no zap!</p>
     <label class="search"><span style="position:absolute;left:-9999px">Buscar produtos</span>__SEARCH__<input id="q" type="search" placeholder="O que você procura?" autocomplete="off"><button type="button" id="qGo">Buscar</button></label>
   </div>
-  <div class="art" aria-hidden="true" id="art"><div class="sun"></div><div class="md">MD</div></div>
+  <div class="art" aria-hidden="true" id="art"><div class="sun"></div><div class="md">MD</div><div class="note" style="right:2%;bottom:4%">chegou<br>novidade! 💛</div></div>
 </div></section>
 
 <main>
 <section class="sec"><div class="wrap">
-  <div class="hd"><div><h2>Categorias</h2><p class="sub">Toque pra ver os produtos.</p></div></div>
+  <div class="hl" id="hl" aria-label="Destaques"></div>
+  <div class="hd" style="margin-top:22px"><div><h2>O que você tá <span>procurando?</span></h2><p class="sub">Toca numa categoria.</p></div></div>
   <div class="cats" id="cats"></div>
 </div></section>
 
@@ -188,7 +218,7 @@ textarea.f{min-height:64px;resize:vertical}
 
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="kit rv">
-    <div><h2>Monte seu kit presente 🎁</h2><p class="sub">Escolha a embalagem e os mimos. A gente monta caprichado.</p>
+    <div><h2>Presente de última hora? A gente monta! 🎁</h2><p class="sub">Escolhe a cestinha, coloca os mimos e pronto. A gente embrulha com carinho.</p>
       <div class="box" id="box" style="margin-top:14px"><span class="bow">🎀</span></div></div>
     <div>
       <span class="lab">Embalagem</span><div class="opts" id="kbase"></div>
@@ -200,11 +230,13 @@ textarea.f{min-height:64px;resize:vertical}
 </div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap">
-  <div class="cup rv"><div><b>10% OFF na primeira compra</b><p>Toque pra copiar. O desconto já entra na sacola.</p></div><button class="code" type="button" id="code">MD10</button></div>
+  <div class="cup rv"><div><b>Primeira vez aqui? Ganha 10% 💛</b><p>Toca no cupom pra copiar. O desconto já entra na sacola.</p></div><button class="code" type="button" id="code">MD10</button></div>
 </div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap">
-  <h2 style="margin-bottom:16px">Visite a <span style="color:var(--y)">loja</span></h2>
+  <h2 style="margin-bottom:22px">Passa lá na <span style="color:var(--y)">loja!</span></h2>
+  <div class="recado rv"><p>Oi! Aqui é a equipe da MD 💛<br>Separa o que você gostou, manda no zap que a gente responde rapidinho. Pode vir buscar ou a gente leva!</p><small>— Equipe MD Variedades</small></div>
+  <svg class="front rv" viewBox="0 0 560 230" aria-label="Desenho da fachada da loja MD Variedades" id="front"></svg>
   <div class="ig">
     <div class="rv"><small>Horário</small>Seg a sáb, das 9h às 19h</div>
     <div class="rv"><small>Endereço</small>Rua Exemplo, 123 · Centro<br><button class="lnk" type="button" id="map">Como chegar</button></div>
@@ -259,13 +291,13 @@ caneca:c=>`<path d="M22 26h46v50a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10z" fill="
 const W=(a,c)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${A[a](c)}</svg>`;
 const CATS=[['Todos','bolsa','#ffd400'],['Bolsas','bolsa','#d99a4e'],['Maquiagem','batom','#e0245e'],['Acessórios','brinco','#ffd400'],['Perfumes','perfume','#b980f0'],['Unhas','esmalte','#ff4f8b'],['Cabelo','piranha','#ff9f1c'],['Utilidades','garrafa','#3ec1d3'],['Presentes','pelucia','#c98a6b']];
 const P=[
-['Bolsa transversal','Bolsas','bolsa','#d99a4e',49.9,'Mais vendida'],['Bolsa tote grande','Bolsas','bolsa','#1d1d1d',69.9],['Carteira de mão','Bolsas','carteira','#e0245e',29.9],
-['Batom matte','Maquiagem','batom','#c0122d',12.9,'Mais vendido'],['Paleta de sombras','Maquiagem','paleta','#d4a373',24.9],['Base líquida','Maquiagem','base','#e8b48c',19.9],
-['Argola dourada','Acessórios','brinco','#ffd400',9.9],['Colar com pingente','Acessórios','colar','#ff4f8b',14.9],['Óculos de sol','Acessórios','oculos','#2b2b2b',29.9,'Novidade'],['Relógio fashion','Acessórios','relogio','#d99a4e',39.9],['Chapéu de praia','Acessórios','chapeu','#e8cf9a',34.9],
-['Perfume 100 ml','Perfumes','perfume','#b980f0',59.9],['Body splash','Perfumes','perfume','#ff9fc4',24.9],
-['Esmalte cremoso','Unhas','esmalte','#ff4f8b',5.9],['Unhas postiças','Unhas','unhas','#e0245e',14.9,'Novidade'],
+['Bolsa transversal','Bolsas','bolsa','#d99a4e',49.9,'queridinha ♥'],['Bolsa tote grande','Bolsas','bolsa','#1d1d1d',69.9],['Carteira de mão','Bolsas','carteira','#e0245e',29.9],
+['Batom matte','Maquiagem','batom','#c0122d',12.9,'queridinho ♥'],['Paleta de sombras','Maquiagem','paleta','#d4a373',24.9],['Base líquida','Maquiagem','base','#e8b48c',19.9],
+['Argola dourada','Acessórios','brinco','#ffd400',9.9],['Colar com pingente','Acessórios','colar','#ff4f8b',14.9],['Óculos de sol','Acessórios','oculos','#2b2b2b',29.9,'chegou hoje!'],['Relógio fashion','Acessórios','relogio','#d99a4e',39.9],['Chapéu de praia','Acessórios','chapeu','#e8cf9a',34.9],
+['Perfume 100 ml','Perfumes','perfume','#b980f0',59.9,'últimas unidades'],['Body splash','Perfumes','perfume','#ff9fc4',24.9],
+['Esmalte cremoso','Unhas','esmalte','#ff4f8b',5.9],['Unhas postiças','Unhas','unhas','#e0245e',14.9,'chegou hoje!'],
 ['Piranha de cabelo','Cabelo','piranha','#ff9f1c',7.9],['Necessaire','Utilidades','necessaire','#7ad1a4',19.9],['Garrafinha 500 ml','Utilidades','garrafa','#3ec1d3',24.9],['Espelho de bolsa','Utilidades','espelho','#ffd400',9.9],['Hidratante','Utilidades','creme','#ff9fc4',16.9],
-['Pelúcia ursinho','Presentes','pelucia','#c98a6b',29.9],['Caneca fofa','Presentes','caneca','#ffd400',19.9]
+['Pelúcia ursinho','Presentes','pelucia','#c98a6b',29.9,'chegou hoje!'],['Caneca fofa','Presentes','caneca','#ffd400',19.9]
 ].map(([n,c,a,col,p,t],i)=>({id:'p'+i,n,c,a,col,p,t}));
 const RANGES=[['Todos os preços',0,1e9],['Até R$ 10',0,10],['Até R$ 20',0,20],['Até R$ 50',0,50],['Acima de R$ 50',50.01,1e9]];
 
@@ -273,16 +305,33 @@ const RANGES=[['Todos os preços',0,1e9],['Até R$ 10',0,10],['Até R$ 20',0,20]
 const FLY=[['bolsa','#d99a4e',4,10,'-8deg'],['batom','#c0122d',70,4,'10deg'],['perfume','#b980f0',76,58,'-6deg'],['esmalte','#ff4f8b',2,62,'8deg'],['oculos','#2b2b2b',38,80,'4deg'],['brinco','#ffd400',44,0,'-10deg']];
 $('art').innerHTML+=FLY.map(([a,c,x,y,r],i)=>`<div class="fly" style="left:${x}%;top:${y}%;--r:${r};animation-delay:-${i*.7}s">${W(a,c)}</div>`).join('');
 
+/* destaques tipo stories */
+const HL=[['Novidades','oculos','#2b2b2b','new'],['Promo','esmalte','#ff4f8b','promo'],['Bolsas','bolsa','#d99a4e','Bolsas'],['Make','batom','#c0122d','Maquiagem'],['Unhas','unhas','#e0245e','Unhas'],['Presentes','pelucia','#c98a6b','Presentes']];
+/* fachada da loja */
+$('front').innerHTML=`<rect x="20" y="40" width="520" height="182" fill="#1a1a1a" stroke="#000" stroke-width="3"/><rect x="0" y="216" width="560" height="14" fill="#2c2c2c"/>`+
+`<path d="M10 40h540l-14 46H24z" fill="#ffd400" stroke="#000" stroke-width="3"/>`+[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${24+i*57} 86q28 22 57 0" fill="${i%2?'#ffd400':'#111'}" stroke="#000" stroke-width="3"/>`).join('')+
+`<text x="280" y="74" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30" fill="#111">MD VARIEDADES</text>`+
+`<rect x="44" y="110" width="190" height="104" fill="#2d2a1c" stroke="#000" stroke-width="3"/><rect x="326" y="110" width="190" height="104" fill="#2d2a1c" stroke="#000" stroke-width="3"/>`+
+`<rect x="250" y="110" width="60" height="106" fill="#3a3a3a" stroke="#000" stroke-width="3"/><circle cx="298" cy="166" r="3" fill="#ffd400"/>`+
+`<g transform="translate(58 126) scale(.62)">${A.bolsa('#d99a4e')}</g><g transform="translate(124 128) scale(.56)">${A.perfume('#b980f0')}</g><g transform="translate(180 130) scale(.5)">${A.batom('#c0122d')}</g>`+
+`<g transform="translate(340 126) scale(.6)">${A.chapeu('#e8cf9a')}</g><g transform="translate(404 132) scale(.5)">${A.pelucia('#c98a6b')}</g><g transform="translate(458 130) scale(.52)">${A.bolsa('#111')}</g>`+
+`<rect x="262" y="124" width="36" height="20" rx="3" fill="#fff8c4"/><text x="280" y="138" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="14" fill="#111">aberto</text>`+
+`<path d="M60 110l40 104M350 110l40 104" stroke="#fff" stroke-width="6" opacity=".05"/>`;
+
 /* catálogo */
 let cat='Todos',rg=0,q='',favs=new Set();
+$('hl').innerHTML=HL.map(([n,a,c,f])=>`<button type="button" data-hl="${f}" aria-pressed="false"><i><span>${W(a,c)}</span></i>${n}</button>`).join('');
 $('cats').innerHTML=CATS.map(([n,a,c],i)=>`<button class="cat" type="button" data-cat="${n}" aria-pressed="${!i}">${W(a,c)}${n}</button>`).join('');
 $('price').innerHTML=RANGES.map(([n],i)=>`<button type="button" data-rg="${i}" aria-pressed="${!i}">${n}</button>`).join('');
-function grid(){const [,lo,hi]=RANGES[rg];let L=P.filter(x=>(cat==='Todos'||x.c===cat)&&x.p>=lo&&x.p<=hi&&(!q||(x.n+' '+x.c).toLowerCase().includes(q)));if(cat==='Favoritos')L=P.filter(x=>favs.has(x.id));
-  $('ptitle').innerHTML=q?`Resultado pra <span>“${q}”</span>`:cat==='Todos'?'Todos os <span>produtos</span>':cat==='Favoritos'?'Seus <span>favoritos</span>':`<span>${cat}</span>`;
+function grid(){const [,lo,hi]=RANGES[rg];let L=P.filter(x=>(cat==='Todos'||x.c===cat)&&x.p>=lo&&x.p<=hi&&(!q||(x.n+' '+x.c).toLowerCase().includes(q)));if(cat==='Favoritos')L=P.filter(x=>favs.has(x.id));if(cat==='Novidades')L=P.filter(x=>x.t==='chegou hoje!');
+  $('ptitle').innerHTML=q?`Resultado pra <span>“${q}”</span>`:cat==='Todos'?'Achadinhos <span>da semana</span>':cat==='Favoritos'?'Seus <span>favoritos</span>':cat==='Novidades'?'Chegou <span>essa semana</span>':`<span>${cat}</span>`;
   $('pcount').textContent=`${L.length} produto${L.length===1?'':'s'}`;
-  $('grid').innerHTML=L.length?L.map(x=>`<article class="card">${x.t?`<span class="tag">${x.t}</span>`:''}<button class="fav" type="button" data-f="${x.id}" aria-pressed="${favs.has(x.id)}" aria-label="Favoritar ${x.n}">${T.HEART}</button><div class="pic">${W(x.a,x.col)}</div><div class="bd"><h3>${x.n}</h3><small>${x.c}</small><div class="ft"><span class="pr">${money(x.p)}</span><button class="add" type="button" data-add="${x.id}" aria-label="Adicionar ${x.n}">+</button></div></div></article>`).join(''):'<p class="empty">Nada encontrado. Tente outra palavra ou outra faixa de preço.</p>'}
+  $('grid').innerHTML=L.length?L.map((x,i)=>`<article class="card" style="--rt:${[-1.4,.8,-.5,1.2,-1,.4][i%6]}deg">${x.t?`<span class="tag">${x.t}</span>`:''}<button class="fav" type="button" data-f="${x.id}" aria-pressed="${favs.has(x.id)}" aria-label="Favoritar ${x.n}">${T.HEART}</button><div class="pic">${W(x.a,x.col)}</div><div class="bd"><h3>${x.n}</h3><small>${x.c}</small><div class="ft"><span class="pr">${money(x.p)}</span><button class="add" type="button" data-add="${x.id}" aria-label="Adicionar ${x.n}">+</button></div></div></article>`).join(''):'<p class="empty">Nada encontrado. Tente outra palavra ou outra faixa de preço.</p>'}
 grid();
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;q='';$('q').value='';[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));grid();$('prod').scrollIntoView({behavior:'smooth'})});
+$('hl').addEventListener('click',e=>{const b=e.target.closest('[data-hl]');if(!b)return;const f=b.dataset.hl;q='';$('q').value='';rg=0;
+  if(f==='new')cat='Novidades';else if(f==='promo'){cat='Todos';rg=2}else cat=f;
+  [...$('hl').children].forEach(x=>x.setAttribute('aria-pressed',x===b));[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===cat));[...$('price').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===rg));grid();$('prod').scrollIntoView({behavior:'smooth'})});
 $('price').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;rg=+b.dataset.rg;[...$('price').children].forEach(x=>x.setAttribute('aria-pressed',x===b));grid()});
 function doSearch(){q=$('q').value.trim().toLowerCase();cat='Todos';[...$('cats').children].forEach((x,i)=>x.setAttribute('aria-pressed',!i));grid();$('prod').scrollIntoView({behavior:'smooth'})}
 $('qGo').addEventListener('click',doSearch);$('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
@@ -332,7 +381,7 @@ function render(k={}){const {sub,fee,dsc,tot}=tots();
   <label class="lab" for="ko">Observação</label><textarea class="f" id="ko" placeholder="Ex.: cor do esmalte, é pra presente">${k.o||''}</textarea>
   <div class="msg"><small>Mensagem que chega no WhatsApp</small><span id="mv"></span></div>
   <button class="b send" type="button" id="send"></button>`;upd()}
-function upd(){$('mv').textContent=msg();const m=miss(),s=$('send');s.classList.toggle('wait',!!m);s.innerHTML=m||T.WA+'Enviar pedido no WhatsApp';bar()}
+function upd(){$('mv').textContent=msg();const m=miss(),s=$('send');s.classList.toggle('wait',!!m);s.innerHTML=m||T.WA+'Mandar pedido no zap';bar()}
 const keep=()=>({n:v('kn'),a:v('ka'),t:v('kt'),o:v('ko')});
 $('pn').addEventListener('input',upd);
 $('pn').addEventListener('click',e=>{
