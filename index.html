@@ -165,8 +165,8 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .code.ok{background:#1f9d55;color:#fff}
 .mini .quick,.mini .status,.mini .ember{display:none}
 @media (prefers-reduced-motion:reduce){.ember{display:none}}
-.wfab{position:fixed;right:16px;bottom:18px;z-index:24;width:60px;height:60px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px #0006;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-.wfab svg{width:32px;height:32px}.wfab.off{transform:scale(0)}.wfab:active{transform:scale(.92)}
+.wfab{position:fixed;right:14px;bottom:16px;z-index:24;width:52px;height:52px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px #0006;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.wfab svg{width:28px;height:28px}.wfab.off,.wfab.hide{transform:scale(0)}body{padding-bottom:84px}.wfab:active{transform:scale(.92)}
 .info .sec{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;padding-top:clamp(40px,6vw,64px);padding-bottom:clamp(40px,6vw,64px)}
 .info .box{padding:16px}.info .box div{font-size:16px}
 .lnk{margin-top:8px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;background:none;color:inherit;font:700 15px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lnk svg{width:18px;height:18px}
@@ -357,7 +357,7 @@ function hello(){return `Olá, ${cur.name}! Vi o site e ${cur.svc?'quero agendar
 const WD=()=>cur&&cur.svc?{bar:'Ver agendamento',title:'Seu agendamento',fa:'Dia e horário que prefere',miss:'Preencha o dia e horário',msg:'Quero agendar',lab:'Quando',send:'Enviar agendamento no WhatsApp',done:'Agendamento pronto!'}:{bar:'Ver meu pedido',title:'Seu pedido',fa:'Endereço para entrega (ou "vou retirar")',miss:'Preencha o endereço para enviar',msg:'Quero fazer um pedido',lab:'Endereço',send:'Enviar pedido no WhatsApp',done:'Pedido pronto!'};
 function status(s){const h=new Date().getHours(),[a,b]=s.open,on=h>=a&&h<b;return `<div class="status${on?'':' off'}"><i></i>${on?'Aberto agora · fecha às '+b+'h':'Fechado agora · abre às '+a+'h'}</div>`}
 function embers(){return Array.from({length:18},(_,k)=>{const z=4+k%4;return `<span class="ember" style="left:${(k*37+11)%100}%;width:${z}px;height:${z}px;--dx:${(k%5-2)*28}px;animation-duration:${5+(k*7)%6}s;animation-delay:-${(k*13)%9}s"></span>`}).join('')}
-const wfab=document.getElementById('wfab');wfab.innerHTML=svg('zap');wfab.addEventListener('click',()=>wa(hello()));
+const wfab=document.getElementById('wfab');wfab.innerHTML=svg('zap');wfab.addEventListener('click',()=>wa(hello()));let ws;addEventListener('scroll',()=>{wfab.classList.add('hide');clearTimeout(ws);ws=setTimeout(()=>wfab.classList.remove('hide'),900)},{passive:true});
 const cartbar=document.getElementById('cartbar'),sheet=document.getElementById('sheet'),lnEl=document.getElementById('lines'),fn=document.getElementById('fn'),fa=document.getElementById('fa'),send=document.getElementById('send');
 const money=v=>'R$ '+v.toFixed(2).replace('.',',');
 const price=p=>parseFloat(p.replace(/[^\d,]/g,'').replace(',','.'))||0;
