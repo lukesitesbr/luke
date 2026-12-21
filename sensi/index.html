@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensi Pro BR · Gerador de sensi</title>
+<meta name="claude:search" content="Site original de sensibilidade para jogo de tiro mobile (Free Fire): gerador de sensi pelo celular e estilo de jogo, explicação de cada sensi, dicas de capa, teste de reflexo com alvos e mira animada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070d;--bg2:#0f0f1a;--card:#141424;--line:#24243a;--ink:#f4f4ff;--soft:#9b9bb8;--o:#ff7a00;--y:#ffcc00;--r:#ff2e4d;--c:#29e7ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.5 Rajdhani,system-ui,sans-serif;font-weight:500;background:var(--bg);color:var(--ink);overflow-x:clip;padding-bottom:90px}
+h1,h2,h3,.logo{font-family:'Russo One',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button svg{flex:none}
+button:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:#07070de0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.logo{font-size:20px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:32px;height:32px;display:grid;place-items:center;color:var(--o)}
+.logo i svg{width:30px;height:30px}
+.logo span{color:var(--o)}
+.tb{margin-left:auto;min-height:42px;padding:6px 14px;border-radius:10px;border:1px solid var(--o);background:#ff7a0018;color:var(--y);font-weight:700;font-size:15px;text-transform:uppercase}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 80% 60% at 50% 30%,#2a1300 0,#10081a 50%,var(--bg) 85%)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);pointer-events:none}
+.arena{position:relative;height:min(62vh,440px);overflow:hidden}
+.arena svg{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;z-index:2;font-weight:700;text-transform:uppercase;font-size:14px}
+.hud span{background:#000a;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.hud b{color:var(--y)}
+.pop{position:absolute;z-index:3;font-family:'Russo One';font-size:22px;color:var(--r);text-shadow:0 2px 0 #000,0 0 14px #ff2e4d88;pointer-events:none;animation:up .9s ease-out forwards}
+.pop.cap{color:var(--y);font-size:28px;text-shadow:0 2px 0 #000,0 0 16px #ffcc0099}
+@keyframes up{from{opacity:0;transform:translate(-50%,0) scale(.6)}20%{opacity:1;transform:translate(-50%,-10px) scale(1.15)}to{opacity:0;transform:translate(-50%,-60px) scale(1)}}
+.hero .tx{position:relative;z-index:2;text-align:center;padding:0 16px 34px;margin-top:-30px}
+.eye{font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--o)}
+.hero h1{font-size:clamp(40px,9vw,78px);margin:8px 0;text-shadow:0 4px 0 #000}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--y),var(--o),var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--soft);max-width:40ch;margin:0 auto 18px;font-size:19px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 24px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--y),var(--o));color:#120800;font-family:'Russo One';font-size:17px;text-transform:uppercase;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:transform .15s,filter .15s}
+.b:active{transform:scale(.97)}.b:hover{filter:brightness(1.1)}
+.b.o{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.b.ok{background:#22c55e;color:#fff}
+.b svg{width:20px;height:20px}
+.ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* seções */
+.sec{padding:46px 0}
+.sec h2{font-size:clamp(32px,6.5vw,50px)}
+.sec h2 span{color:var(--o)}
+.lead{color:var(--soft);margin:6px 0 20px;font-size:19px;max-width:56ch}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:18px;position:relative}
+.panel::before{content:"";position:absolute;top:-1px;left:24px;width:80px;height:3px;background:linear-gradient(90deg,var(--y),var(--o))}
+.q{margin-bottom:16px}
+.q b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{min-height:46px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+.ch button small{display:block;font-size:12px;color:var(--soft);font-weight:600}
+.ch button[aria-pressed=true]{border-color:var(--o);background:#ff7a001f;color:var(--y)}
+.ch button[aria-pressed=true] small{color:#ffd9a6}
+.gen{width:100%;margin-top:6px}
+.out{display:none;margin-top:18px}.out.on{display:block}
+.sl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin-bottom:12px}
+.sl span{font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:.04em}
+.sl strong{font-family:'Russo One';font-size:22px;color:var(--y);min-width:52px;text-align:right}
+.sl i{grid-column:1/-1;height:10px;border-radius:6px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.sl i em{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--o),var(--y));transition:width 1s cubic-bezier(.2,.9,.3,1)}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:14px 0}
+.extra div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.extra small{display:block;color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.extra b{font-size:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .b{flex:1}
+.disc{color:var(--soft);font-size:14px;margin:12px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:transform .2s,border-color .2s}
+.cd:hover{transform:translateY(-3px);border-color:#ff7a0077}
+.cd svg{width:34px;height:34px;color:var(--o)}
+.cd h3{font-size:18px;margin:8px 0 4px}.cd p{margin:0;color:var(--soft);font-size:16px;line-height:1.35}
+.tips{counter-reset:t;display:grid;gap:10px}
+.tips div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tips div::before{counter-increment:t;content:counter(t);flex:none;width:38px;height:38px;display:grid;place-items:center;font-family:'Russo One';font-size:18px;color:#120800;background:linear-gradient(135deg,var(--y),var(--o));clip-path:polygon(20% 0,100% 0,80% 100%,0 100%)}
+.tips b{display:block;font-size:18px}.tips p{margin:2px 0 0;color:var(--soft);line-height:1.35}
+/* teste de reflexo */
+.game{position:relative;height:320px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#1a1030,#0b0b14);cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.game::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:40px 40px}
+.tg{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:0;padding:0;background:radial-gradient(circle,var(--r) 0 18%,#fff 19% 36%,var(--r) 37% 54%,#fff 55% 72%,var(--r) 73%);box-shadow:0 0 0 3px #000,0 0 22px #ff2e4d88;animation:tin .18s ease-out}
+@keyframes tin{from{transform:scale(0)}}
+.gmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;z-index:2}
+.gmsg h3{font-size:26px}.gmsg p{color:var(--soft);margin:6px 0 14px}
+.gst{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;text-transform:uppercase;color:var(--soft)}
+.gst b{color:var(--y)}
+.best{font-family:'Russo One';font-size:44px;color:var(--y)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#2a1300,#1a0a24);border:1px solid #ff7a0055;border-radius:20px;padding:20px}
+.cta h3{font-size:26px}.cta p{margin:4px 0 0;color:var(--soft)}
+.foot{text-align:center;color:#5c5c78;font-size:14px;padding:10px 16px 26px;margin:0;line-height:1.4}
+.fab{position:fixed;right:14px;bottom:16px;z-index:29;width:56px;height:56px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px #0008;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.fab svg{width:28px;height:28px}.fab.hide{transform:scale(0)}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,40px);opacity:0;visibility:hidden;z-index:60;background:var(--y);color:#120800;padding:10px 18px;border-radius:10px;font-weight:700;transition:.3s;max-width:90vw}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo"><i>__CROSS__</i>Sensi<span>Pro</span>BR</div>
+  <button class="tb" type="button" id="goG">Gerar sensi</button>
+</div></header>
+
+<section class="hero">
+  <div class="arena" id="arena" aria-hidden="true">
+    <div class="hud"><span>Capas: <b id="caps">0</b></span><span>Precisão: <b id="acc">100%</b></span></div>
+    <svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+  <div class="tx">
+    <span class="eye">Sensi pra Free Fire · Atualizada</span>
+    <h1>Mira no lugar certo, <em>capa garantida.</em></h1>
+    <p>Gere a sensi ideal pro seu celular em segundos, aprenda o que cada uma faz e teste seu reflexo.</p>
+    <div class="ctas"><a class="b" href="#gerador" id="goG2">__CROSS__Gerar minha sensi</a><a class="b o" href="#reflexo" id="goR">Testar reflexo</a></div>
+  </div>
+</section>
+
+<main>
+<section class="sec" id="gerador"><div class="wrap">
+  <span class="eye">Gerador</span><h2 style="margin-top:6px">Sua sensi <span>em 3 toques</span></h2>
+  <p class="lead">Responda e a gente monta uma sensi pra você começar. Depois é só ajustar no treino.</p>
+  <div class="panel rv">
+    <div class="q"><b>Seu celular é…</b><div class="ch" id="qDev"></div></div>
+    <div class="q"><b>Tamanho da tela</b><div class="ch" id="qScr"></div></div>
+    <div class="q"><b>Seu estilo de jogo</b><div class="ch" id="qSty"></div></div>
+    <button class="b gen" type="button" id="gen">__CROSS__Gerar sensi</button>
+    <div class="out" id="out" aria-live="polite">
+      <div id="bars"></div>
+      <div class="extra" id="ext"></div>
+      <div class="row"><button class="b" type="button" id="copy">Copiar sensi</button><button class="b o" type="button" id="share">__WA__Mandar no zap</button></div>
+      <p class="disc">Valores sugeridos pra começar. Cada celular e cada mão é diferente: jogue umas partidas na sala de treino e ajuste de 5 em 5.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <span class="eye">Entenda</span><h2 style="margin-top:6px">O que cada <span>sensi</span> faz</h2>
+  <p class="lead">Saber pra que serve cada uma ajuda a acertar o ajuste.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <span class="eye">Treino</span><h2 style="margin-top:6px">Dicas pra <span>dar capa</span></h2>
+  <div class="tips" style="margin-top:18px">
+    <div class="rv"><span><b>Puxe a mira pra cima</b>Na hora do tiro, arraste o dedo levemente pra cima. A sensi alta ajuda a mira a subir até a cabeça.</span></div>
+    <div class="rv"><span><b>Mira sempre na altura da cabeça</b>Ande com a mira já na altura do peito ou da cabeça. Assim você puxa menos.</span></div>
+    <div class="rv"><span><b>Ajuste o botão de tiro</b>Um botão maior é mais fácil de acertar sem olhar. Teste entre 45% e 60%.</span></div>
+    <div class="rv"><span><b>10 minutos de treino por dia</b>Na sala de treino, acerte os bonecos em movimento. Constância vale mais que sensi perfeita.</span></div>
+    <div class="rv"><span><b>Celular leve, jogo liso</b>Feche os apps em segundo plano e jogue com a bateria acima de 20%. Menos travada, mais capa.</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="reflexo" style="padding-top:0"><div class="wrap">
+  <span class="eye">Desafio</span><h2 style="margin-top:6px">Teste seu <span>reflexo</span></h2>
+  <p class="lead">Toque nos alvos o mais rápido que conseguir. São 10 alvos.</p>
+  <div class="game rv" id="game"><div class="gmsg" id="gmsg"><div><h3>Pronto?</h3><p>Toque nos alvos assim que aparecerem.</p><button class="b" type="button" id="gstart">Começar</button></div></div></div>
+  <div class="gst"><span>Alvos: <b id="gn">0/10</b></span><span>Média: <b id="gav">—</b></span></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="cta rv"><div><h3>Quer uma sensi feita pra você?</h3><p>Manda o modelo do seu celular no zap e receba uma sensi ajustada.</p></div><button class="b" type="button" data-wa>__WA__Chamar no zap</button></div>
+</div></section>
+<p class="foot">Site independente e não oficial. Não tem ligação com a Garena nem com o Free Fire. Free Fire é marca dos seus donos, citada só pra identificar o jogo.</p>
+</main>
+
+<button class="fab" id="fab" type="button" aria-label="Chamar no WhatsApp">__WA__</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* WhatsApp: só números, com 55 e DDD. Vazio = a pessoa escolhe o contato. */
+const PHONE='';
+const ic=(p,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={CROSS:'<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+WA:'<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/><g transform="translate(7.1 6.7) scale(.41)" fill="currentColor" stroke="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>'};
+let H=document.body.innerHTML;for(const k in I)H=H.replaceAll(`__${k}__`,ic(I[k],k==='CROSS'?2.4:2));document.body.innerHTML=H;
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== animação da arena (original) ===== */
+const sc=$('scene');
+sc.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0b2e"/><stop offset=".6" stop-color="#3a1608"/><stop offset="1" stop-color="#120a06"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#ffcc00"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="300" fill="url(#sky)"/><circle cx="300" cy="150" r="70" fill="url(#sun)" opacity=".55"/>
+<path d="M0 190L40 150 80 172 130 120 180 168 230 132 280 176 330 140 400 182V300H0z" fill="#1a0f10"/>
+<path d="M0 220L60 200 120 214 200 196 270 212 340 198 400 210V300H0z" fill="#120a0a"/>
+<g fill="#0b0707"><rect x="30" y="196" width="46" height="40"/><rect x="40" y="186" width="26" height="12"/><rect x="300" y="190" width="60" height="46"/><rect x="314" y="178" width="18" height="14"/></g>
+<g id="tgs"></g><g id="fx"></g>
+<g id="cross" transform="translate(200 150)"><circle r="16" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/><path d="M0-26v14M0 12v14M-26 0h14M12 0h14" stroke="#fff" stroke-width="2.2"/><circle r="1.8" fill="#ff2e4d"/></g>`;
+const SPOTS=[[70,170],[150,150],[240,164],[330,150],[110,196],[290,200],[200,186]];
+let caps=0,shots=0,cx=200,cy=150;
+function dummy(x,y){return `<g class="dm" transform="translate(${x} ${y})"><rect x="-2" y="2" width="4" height="26" fill="#3a2a22"/><rect x="-12" y="26" width="24" height="4" rx="2" fill="#2a1d18"/><path d="M-12 2h24l-3 20h-18z" fill="#5c6b7a"/><circle cy="-8" r="9" fill="#d9e2ea"/><circle cy="-8" r="4" fill="#ff2e4d"/></g>`}
+function pop(txt,x,y,cls){const a=$('arena'),r=a.getBoundingClientRect(),s=Math.max(r.width/400,r.height/300),ox=(r.width-400*s)/2,oy=(r.height-300*s)/2;const d=document.createElement('div');d.className='pop'+(cls?' '+cls:'');d.textContent=txt;d.style.left=(ox+x*s)+'px';d.style.top=(oy+y*s)+'px';a.appendChild(d);setTimeout(()=>d.remove(),950)}
+function move(tx,ty,ms){return new Promise(res=>{if(reduce){cx=tx;cy=ty;$('cross').setAttribute('transform',`translate(${cx} ${cy})`);return res()}const sx=cx,sy=cy,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cx=sx+(tx-sx)*e;cy=sy+(ty-sy)*e;$('cross').setAttribute('transform',`translate(${cx} ${cy})`);k<1?requestAnimationFrame(f):res()})(t0)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function loop(){
+  for(;;){
+    const [x,y]=SPOTS[Math.floor(Math.random()*SPOTS.length)];
+    $('tgs').innerHTML=dummy(x,y);
+    await wait(350);
+    await move(x+(Math.random()*30-15),y+12,520);          /* mira no peito */
+    await move(x,y-8,170);                                   /* puxa pra cabeça */
+    shots++;caps++;
+    $('fx').innerHTML=`<g transform="translate(${x} ${y-8})"><path d="M-10-10l6 6M10-10l-6 6M-10 10l6-6M10 10l-6-6" stroke="#ff2e4d" stroke-width="3" stroke-linecap="round"/></g><circle cx="${x}" cy="${y-8}" r="4" fill="#fff"><animate attributeName="r" from="4" to="22" dur=".35s" fill="freeze"/><animate attributeName="opacity" from=".9" to="0" dur=".35s" fill="freeze"/></circle>`;
+    pop('CAPA!',x,y-36,'cap');pop(String(180+Math.floor(Math.random()*60)),x+30,y-14);
+    $('caps').textContent=caps;$('acc').textContent=Math.round(caps/shots*100)+'%';
+    const dm=$('tgs').querySelector('.dm');if(dm)dm.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x}px,${y+6}px) rotate(12deg)`,opacity:0}],{duration:420,fill:'forwards'});
+    await wait(650);$('fx').innerHTML='';
+  }
+}
+loop();
+
+/* ===== gerador de sensi ===== */
+const DEV=[['fraco','Básico','até 3 GB de RAM'],['medio','Intermediário','4 a 6 GB'],['forte','Top','8 GB ou mais'],['iphone','iPhone','qualquer modelo']];
+const SCR=[['p','Pequena','até 6,3"'],['m','Média','6,4" a 6,7"'],['g','Grande','acima de 6,7"']];
+const STY=[['rush','Rush','vai pra cima'],['apoio','Equilibrado','joga em time'],['sniper','Sniper','gosta de AWM']];
+let dv='medio',sr='m',sy='rush';
+const chips=(el,arr,cur,key)=>$(el).innerHTML=arr.map(([k,n,s])=>`<button type="button" data-${key}="${k}" aria-pressed="${k===cur}">${n}<small>${s}</small></button>`).join('');
+function drawQ(){chips('qDev',DEV,dv,'dv');chips('qScr',SCR,sr,'sr');chips('qSty',STY,sy,'sy')}
+drawQ();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dv],[data-sr],[data-sy]');if(!a)return;if(a.dataset.dv)dv=a.dataset.dv;if(a.dataset.sr)sr=a.dataset.sr;if(a.dataset.sy)sy=a.dataset.sy;drawQ()});
+const NAMES=['Geral','Ponto vermelho','Mira 2x','Mira 4x','Mira de atirador','Olhadinha'];
+function calc(){const base={fraco:[200,192,180,170,92,100],medio:[188,180,170,160,82,92],forte:[178,170,160,150,72,84],iphone:[160,152,144,136,66,78]}[dv].slice();
+  const s={p:6,m:0,g:-6}[sr];base.forEach((v,i)=>base[i]=v+s);
+  if(sy==='rush'){base[0]+=6;base[1]+=6;base[2]+=4}if(sy==='sniper'){base[3]+=10;base[4]+=16;base[0]-=4}
+  return base.map(v=>Math.max(0,Math.min(200,Math.round(v/2)*2)))}
+let last=null;
+$('gen').addEventListener('click',()=>{const g=$('gen');g.innerHTML='<span style="width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;display:inline-block;animation:rt .7s linear infinite"></span>Calculando…';
+  setTimeout(()=>{last=calc();const btn={p:'60%',m:'52%',g:'45%'}[sr],ti={fraco:'Gráfico suave, FPS normal',medio:'Gráfico suave, FPS alto',forte:'Gráfico liso, FPS máximo',iphone:'Gráfico padrão, FPS alto'}[dv];
+    $('bars').innerHTML=NAMES.map((n,i)=>`<div class="sl"><span>${n}</span><strong data-v="${last[i]}">0</strong><i><em data-w="${last[i]/2}"></em></i></div>`).join('');
+    $('ext').innerHTML=`<div><small>Botão de tiro</small><b>${btn}</b></div><div><small>Gráfico</small><b>${ti}</b></div>`;
+    const o=$('out');o.classList.add('on');
+    requestAnimationFrame(()=>{o.querySelectorAll('em').forEach(e=>e.style.width=e.dataset.w+'%');o.querySelectorAll('strong').forEach(s=>{const v=+s.dataset.v,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/900);s.textContent=Math.round(v*k);k<1&&requestAnimationFrame(f)})(t0)})});
+    g.classList.add('ok');g.innerHTML='✓ Sensi gerada!';setTimeout(()=>{g.classList.remove('ok');g.innerHTML=ic(I.CROSS,2.4)+'Gerar de novo'},1500);
+    o.scrollIntoView({behavior:'smooth',block:'nearest'})},700)});
+const txt=()=>`Minha sensi (Sensi Pro BR):\n`+NAMES.map((n,i)=>`${n}: ${last[i]}`).join('\n')+`\nCelular: ${DEV.find(x=>x[0]===dv)[1]} · Tela ${SCR.find(x=>x[0]===sr)[1].toLowerCase()} · Estilo ${STY.find(x=>x[0]===sy)[1].toLowerCase()}`;
+$('copy').addEventListener('click',()=>{if(!last)return;try{navigator.clipboard.writeText(txt()).catch(()=>{})}catch(_){}const c=$('copy');c.classList.add('ok');c.textContent='✓ Copiado!';setTimeout(()=>{c.classList.remove('ok');c.textContent='Copiar sensi'},1200)});
+$('share').addEventListener('click',()=>{if(last)wa(txt())});
+
+/* ===== cartões explicativos ===== */
+const CD=[['Geral','Mexe a câmera quando você está sem mira. Alta = vira mais rápido pra achar o inimigo.','<path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/>'],['Ponto vermelho','Usada quando mira sem luneta. É a que mais ajuda a puxar pra cabeça de perto.','<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>'],['Mira 2x','Pra média distância. Um pouco menor que o ponto vermelho deixa o tiro mais firme.','<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/><text x="15" y="21" font-size="6" fill="currentColor" stroke="none">2x</text>'],['Mira 4x','Pra longe. Mais baixa ajuda a controlar o coice da arma.','<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/><text x="15" y="21" font-size="6" fill="currentColor" stroke="none">4x</text>'],['Mira de atirador','A das armas de sniper. Bem mais baixa, pra mira não passar do alvo.','<circle cx="12" cy="12" r="9"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>'],['Olhadinha','Deixa olhar pros lados sem virar o personagem. Média é o mais confortável.','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>']];
+$('cards').innerHTML=CD.map(([t,d,i])=>`<div class="cd rv">${ic(i)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* ===== teste de reflexo ===== */
+let gi=0,times=[],shown=0,tm=null;
+function spawn(){const g=$('game'),r=g.getBoundingClientRect(),b=document.createElement('button');b.className='tg';b.type='button';b.setAttribute('aria-label','Alvo');
+  b.style.left=(40+Math.random()*(r.width-80))+'px';b.style.top=(40+Math.random()*(r.height-80))+'px';g.appendChild(b);shown=performance.now();
+  b.addEventListener('pointerdown',ev=>{ev.preventDefault();const t=performance.now()-shown;times.push(t);gi++;b.remove();$('gn').textContent=gi+'/10';$('gav').textContent=Math.round(times.reduce((a,c)=>a+c,0)/times.length)+' ms';
+    if(gi>=10)return end();tm=setTimeout(spawn,300+Math.random()*700)})}
+function start(){gi=0;times=[];$('gn').textContent='0/10';$('gav').textContent='—';$('gmsg').style.display='none';tm=setTimeout(spawn,600)}
+function end(){const av=Math.round(times.reduce((a,c)=>a+c,0)/times.length),lv=av<380?'Reflexo de pro 🔥':av<520?'Mandou bem! 💪':av<700?'Bom, dá pra melhorar 👊':'Treina mais um pouco 🎯';
+  const m=$('gmsg');m.innerHTML=`<div><h3>${lv}</h3><div class="best">${av} ms</div><p>Tempo médio pra acertar cada alvo.</p><button class="b" type="button" id="gstart">Jogar de novo</button></div>`;m.style.display='grid';$('gstart').addEventListener('click',start)}
+$('gstart').addEventListener('click',start);
+
+/* ===== outros ===== */
+function wa(t){const u=(PHONE?'https://wa.me/'+PHONE:'https://api.whatsapp.com/send')+'?text='+encodeURIComponent(t);const w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u}
+let tt;function toast(t){const o=$('toast');o.textContent=t;o.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>o.classList.remove('on'),2000)}
+document.querySelectorAll('[data-wa]').forEach(b=>b.addEventListener('click',()=>wa('Opa! Vi o site Sensi Pro BR e quero uma sensi personalizada. Meu celular é: ')));
+$('fab').addEventListener('click',()=>wa('Opa! Vi o site Sensi Pro BR e quero uma sensi personalizada. Meu celular é: '));
+let ws;addEventListener('scroll',()=>{$('fab').classList.add('hide');clearTimeout(ws);ws=setTimeout(()=>$('fab').classList.remove('hide'),900)},{passive:true});
+[['goG','gerador'],['goG2','gerador'],['goR','reflexo']].forEach(([a,b])=>$(a).addEventListener('click',e=>{e.preventDefault();$(b).scrollIntoView({behavior:'smooth'})}));
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+const st=document.createElement('style');st.textContent='@keyframes rt{to{transform:rotate(360deg)}}';document.head.appendChild(st);
+}
+</script>
+</body>
+</html>
