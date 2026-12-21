@@ -32,8 +32,9 @@ svg{display:block}
 .ib b:empty{display:none}
 .pop{animation:pp .45s}@keyframes pp{40%{transform:scale(1.25)}}
 /* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 55% at 75% 62%,#3a2614 0,#17110b 45%,#0c0a08 80%);color:#f4ede1}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 10%,#ffffff0d,transparent 70%);pointer-events:none}
+.hero{position:relative;overflow:hidden;background:#000 url(img/seda.jpg) center/cover no-repeat;color:#f4ede1}
+@media (min-width:760px){.hero{background:linear-gradient(90deg,#000,#0000 40%) right top/700px 100% no-repeat,#000 url(img/seda.jpg) right 80%/700px auto no-repeat}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 30% at 70% 70%,#d9a45f14,transparent 70%);pointer-events:none}
 .hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:30px;padding-bottom:40px;position:relative}
 .hero .tx{flex:1 1 330px;max-width:560px}
 .eye{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--g2);display:flex;align-items:center;gap:8px}
