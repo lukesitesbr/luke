@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TecCell Assistência Técnica</title>
+<meta name="claude:search" content="Site de assistência técnica de celular: celular de tela trincada que se conserta, orçamento na hora por marca, modelo e problema, acompanhamento do conserto por código, serviços, acessórios e agendamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--bg2:#0d1422;--card:#111a2b;--line:#1e2a40;--ink:#eef3ff;--soft:#93a1bd;--acc:#22d3ee;--acc2:#3b82f6;--ok:#22c55e;--warn:#f59e0b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;padding-bottom:90px}
+h1,h2,h3,.logo{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button svg,a svg{flex:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;background:#070b14d9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:62px}
+.logo{font-size:22px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#04111a}
+.logo i svg{width:18px;height:18px}.logo span{color:var(--acc)}
+.st{margin-left:auto;display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px #22c55e44;animation:bl 1.4s infinite}
+.st.off i{background:#f87171;box-shadow:none;animation:none}
+@keyframes bl{50%{opacity:.3}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 50% at 75% 45%,#0f2d4d 0,#0a1424 50%,var(--bg) 85%)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(#22d3ee0d 1px,transparent 1px),linear-gradient(90deg,#22d3ee0d 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 70%)}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding-top:30px;padding-bottom:36px}
+.hero .tx{flex:1 1 340px}
+.eye{font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(44px,8.5vw,80px);margin:12px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--soft);font-size:17px;max-width:38ch;margin:0 0 20px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04111a;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 10px 30px #22d3ee33;transition:transform .15s}
+.b:active{transform:scale(.97)}.b svg{width:20px;height:20px}
+.b.o{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.b.g{background:#25d366;color:#fff;box-shadow:none}
+.b.wait{background:#1e2a40;color:var(--soft);box-shadow:none}.b.ok{background:var(--ok);color:#fff}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.qk{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;color:var(--soft);font-weight:700;font-size:15px}
+.qk span{display:flex;align-items:center;gap:6px}.qk svg{width:18px;height:18px;color:var(--acc)}
+.art{flex:1 1 260px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.art svg{width:min(230px,58vw);height:auto;filter:drop-shadow(0 30px 40px #000a)}
+.fixb{min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid #22d3ee66;background:#22d3ee14;color:var(--acc);font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.fixb svg{width:18px;height:18px}
+.fixb.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:rt .7s linear infinite}
+@keyframes rt{to{transform:rotate(360deg)}}
+.crack{transition:opacity .8s}.fixed .crack{opacity:0}
+.scr-off{transition:opacity .8s}.fixed .scr-off{opacity:0}
+.scan{animation:sc 1.2s linear}
+@keyframes sc{from{transform:translateY(-10px)}to{transform:translateY(420px)}}
+/* seções */
+.sec{padding:48px 0}
+.sec h2{font-size:clamp(34px,6.5vw,52px)}
+.lead{color:var(--soft);margin:8px 0 20px;font-size:17px;max-width:54ch}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:20px}
+.step{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:19px;margin:18px 0 10px}
+.step:first-child{margin-top:0}
+.step b{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04111a;display:grid;place-items:center;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:46px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.chips button[aria-pressed=true]{border-color:var(--acc);background:#22d3ee1a;color:var(--acc)}
+.f{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
+select.f{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(135deg,var(--soft) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat}
+.probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+.pb{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;text-align:left;min-height:84px;transition:.2s}
+.pb svg{width:24px;height:24px;color:var(--acc)}
+.pb span{font-weight:700;font-size:14px;line-height:1.25}
+.pb[aria-pressed=true]{border-color:var(--acc);background:#22d3ee14;transform:translateY(-2px)}
+.res{margin-top:18px;border-radius:18px;padding:18px;background:linear-gradient(135deg,#0f2d4d,#111a2b);border:1px solid #22d3ee44;display:none}
+.res.on{display:block;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.res .pr{font-family:'Space Grotesk';font-size:34px;font-weight:700}
+.res .pr small{display:block;font-family:Inter;font-size:13px;color:var(--soft);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 14px;color:var(--soft);font-weight:600}
+.facts span{display:flex;align-items:center;gap:6px}.facts svg{width:18px;height:18px;color:var(--acc)}
+.res p{color:var(--soft);font-size:13px;margin:10px 0 0}
+/* rastreio */
+.trk{display:flex;gap:8px}
+.trk .f{flex:1;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.trk .f.bad{border-color:#f87171;animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.tip{color:var(--soft);font-size:13px;margin:8px 0 0}
+.tip button{border:0;background:none;color:var(--acc);font-weight:800;padding:0;text-decoration:underline;min-height:32px}
+.err{color:#f87171;font-weight:700;font-size:14px;margin:8px 0 0;display:none}.err.on{display:block}
+.tl{margin-top:16px;display:none}.tl.on{display:block;animation:pop .4s}
+.tlh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tlh b{font-size:17px}.tlh span{color:var(--soft);font-weight:600;font-size:14px}
+.tl ol{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 18px 34px;color:var(--soft)}
+.tl li::before{content:"";position:absolute;left:8px;top:22px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li i{position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:var(--bg2)}
+.tl li.dn i{background:var(--ok);border-color:var(--ok)}.tl li.dn::before{background:var(--ok)}
+.tl li.now i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px #22d3ee33;animation:bl 1.4s infinite}
+.tl li.dn,.tl li.now{color:var(--ink)}
+.tl li b{display:block;font-weight:700}.tl li small{color:var(--soft)}
+/* serviços, acessórios */
+.sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.sv div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;transition:transform .2s,border-color .2s}
+.sv div:hover{transform:translateY(-3px);border-color:#22d3ee66}
+.sv svg{width:28px;height:28px;color:var(--acc)}
+.sv h3{font-size:20px;margin:8px 0 4px}.sv p{margin:0;color:var(--soft);font-size:15px}
+.sv b{display:block;margin-top:8px}.sv b small{color:var(--soft);font-weight:600}
+.dif{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:16px}
+.dif div{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dif svg{width:28px;height:28px;color:var(--ok)}.dif small{display:block;color:var(--soft)}
+.acc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.ac svg{width:46px;height:46px;color:var(--acc)}
+.ac b{font-size:15px}.ac small{color:var(--soft)}.ac strong{color:var(--acc)}
+.ac button{margin-top:8px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:800;font-size:14px}
+.info .ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.info .ig div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.info small{display:block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.lnk{border:0;background:none;padding:0;min-height:36px;color:var(--acc);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.foot{text-align:center;color:#5d6a83;font-size:13px;padding:10px 18px 26px;margin:0}
+.fab{position:fixed;right:14px;bottom:16px;z-index:29;width:56px;height:56px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px #0008;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.fab svg{width:28px;height:28px}.fab.hide{transform:scale(0)}
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,40px);opacity:0;visibility:hidden;z-index:60;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:800;transition:.3s;max-width:90vw}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo"><i>__WRENCH__</i><b style="font-weight:700">Tec<span>Cell</span></b></div>
+  <div class="st" id="st"><i></i><span></span></div>
+</div></header>
+
+<section class="hero"><div class="grid-bg"></div><div class="wrap">
+  <div class="tx">
+    <span class="eye">Assistência técnica de celular</span>
+    <h1>Celular quebrou? <em>A gente resolve hoje.</em></h1>
+    <p>Tela, bateria, conector e muito mais, com peça de qualidade e garantia. Veja o preço na hora.</p>
+    <div class="ctas"><a class="b" href="#orc" id="goO">Ver preço do conserto</a><button class="b g" type="button" data-wa>__WA__WhatsApp</button></div>
+    <div class="qk"><span>__BOLT__Muitos reparos na hora</span><span>__SHIELD__Garantia de 90 dias</span></div>
+  </div>
+  <div class="art"><svg viewBox="0 0 230 440" id="phone" aria-label="Celular com a tela trincada"></svg><button class="fixb" type="button" id="fix">__WRENCH__Consertar a tela</button></div>
+</div></section>
+
+<main>
+<section class="sec" id="orc"><div class="wrap">
+  <span class="eye">Orçamento na hora</span><h2 style="margin-top:6px">Quanto fica o conserto?</h2>
+  <p class="lead">Escolha a marca, o modelo e o problema. O valor final a gente confirma ao ver o aparelho, e a avaliação é grátis.</p>
+  <div class="box rv">
+    <div class="step"><b>1</b>Marca</div><div class="chips" id="brands"></div>
+    <div class="step"><b>2</b>Modelo</div><select class="f" id="model" aria-label="Modelo do celular"></select>
+    <div class="step"><b>3</b>Qual o problema?</div><div class="probs" id="probs"></div>
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <span class="eye">Já deixou o aparelho?</span><h2 style="margin-top:6px">Acompanhe seu conserto</h2>
+  <p class="lead">Digite o código que está no seu comprovante.</p>
+  <div class="box rv">
+    <div class="trk"><input class="f" id="code" placeholder="Ex.: TC1234" autocomplete="off" aria-label="Código do conserto"><button class="b" type="button" id="find">Ver</button></div>
+    <p class="tip">Pra testar o modelo, use o código <button type="button" id="demo">TC1234</button></p>
+    <p class="err" id="err" role="alert">Código não encontrado. Confira e tente de novo.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <span class="eye">O que a gente faz</span><h2 style="margin-top:6px">Serviços</h2>
+  <div class="sv" style="margin-top:18px" id="sv"></div>
+  <div class="dif">
+    <div class="rv">__SHIELD__<span><b>Garantia de 90 dias</b><small>Em todos os reparos</small></span></div>
+    <div class="rv">__BOLT__<span><b>Conserto na hora</b><small>Tela e bateria em até 1h</small></span></div>
+    <div class="rv">__MOTO__<span><b>Leva e traz</b><small>Buscamos na sua casa</small></span></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <span class="eye">Na loja</span><h2 style="margin-top:6px">Acessórios</h2>
+  <p class="lead">Toque em "Reservar" e a gente separa pra você.</p>
+  <div class="acc" id="acc"></div>
+</div></section>
+
+<section class="sec info" style="padding-top:0"><div class="wrap">
+  <span class="eye">Venha até nós</span><h2 style="margin:6px 0 18px">Onde estamos</h2>
+  <div class="ig">
+    <div class="rv"><small>Horário</small>Seg a sáb, das 9h às 19h</div>
+    <div class="rv"><small>Endereço</small>Rua Exemplo, 123 · Centro<br><button class="lnk" type="button" id="map">Como chegar</button></div>
+    <div class="rv"><small>Pagamento</small>Pix, cartão em até 6x e dinheiro</div>
+    <div class="rv"><small>Instagram</small>@teccell<br><button class="lnk" type="button" id="insta">Seguir</button></div>
+  </div>
+</div></section>
+<p class="foot">Modelo de demonstração: nome, preços, endereço e Instagram são fictícios. Marcas citadas só para identificar o aparelho.</p>
+</main>
+
+<button class="fab" id="fab" type="button" aria-label="Chamar no WhatsApp">__WA__</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* Número do WhatsApp da loja: só números, com 55 e DDD. Ex.: 5591999999999. Vazio = o cliente escolhe o contato. */
+const PHONE='';
+const NAME='TecCell',OPEN=[9,19];
+const ic=(p,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={WA:'<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/><g transform="translate(7.1 6.7) scale(.41)" fill="currentColor" stroke="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>',
+WRENCH:'<path d="M14.5 5.5a4.5 4.5 0 0 0 5.6 5.8L11 20.4a2.3 2.3 0 0 1-3.3-3.3l9.1-9.1a4.5 4.5 0 0 0-5.8-5.6l3 3z"/>',BOLT:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',SHIELD:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>',
+MOTO:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2.5-6H9M12.5 11l2-4H18M6 14l3-3"/>',CLK:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+SCREEN:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 7l3 4-2 2 4 4"/>',BATT:'<rect x="7" y="4" width="10" height="17" rx="2"/><path d="M10 2h4M12 9l-2 4h4l-2 4"/>',PLUG:'<path d="M9 2v5M15 2v5M7 7h10v4a5 5 0 0 1-10 0zM12 16v6"/>',CAM:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+POWER:'<path d="M12 3v8"/><path d="M6.4 7.5a8 8 0 1 0 11.2 0"/>',WATER:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',CODE:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 9l-2 3 2 3M14 9l2 3-2 3"/>',BACK:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><circle cx="10" cy="6.5" r="1.6"/><path d="M12 13l3 5"/>',
+SPK:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 6h6M12 18h.01"/><circle cx="12" cy="12" r="2.5"/>'};
+let H=document.body.innerHTML;for(const k in I)H=H.replaceAll(`__${k}__`,ic(I[k]));document.body.innerHTML=H;
+const $=id=>document.getElementById(id);
+const money=v=>'R$ '+v.toFixed(0);
+
+/* ===== celular realista ===== */
+$('phone').innerHTML=`<defs>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3f4a"/><stop offset=".08" stop-color="#9aa3b2"/><stop offset=".2" stop-color="#4a505c"/><stop offset=".8" stop-color="#4a505c"/><stop offset=".92" stop-color="#b7bfcc"/><stop offset="1" stop-color="#3a3f4a"/></linearGradient>
+<linearGradient id="wp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<linearGradient id="gls" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".9"/></linearGradient>
+<clipPath id="sc"><rect x="14" y="14" width="202" height="412" rx="30"/></clipPath></defs>
+<rect x="232" y="110" width="4" height="60" rx="2" fill="#5b616d" transform="translate(-6 0)"/><rect x="-2" y="96" width="4" height="34" rx="2" fill="#5b616d" transform="translate(2 0)"/><rect x="-2" y="140" width="4" height="50" rx="2" fill="#5b616d" transform="translate(2 0)"/>
+<rect x="4" y="4" width="222" height="432" rx="40" fill="url(#fr)"/>
+<rect x="9" y="9" width="212" height="422" rx="35" fill="#05070b"/>
+<g clip-path="url(#sc)">
+ <rect x="14" y="14" width="202" height="412" fill="url(#wp)"/>
+ <circle cx="60" cy="330" r="110" fill="#fff" opacity=".08"/><circle cx="190" cy="120" r="80" fill="#000" opacity=".12"/>
+ <text x="115" y="110" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="52" font-weight="700" fill="#fff">12:00</text>
+ <text x="115" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#ffffffcc">segunda, 21 de dezembro</text>
+ ${[0,1,2,3].map(c=>[0,1].map(r=>`<rect x="${34+c*42}" y="${300+r*50}" width="34" height="34" rx="10" fill="#ffffff${['33','44','2b','3d'][(c+r)%4]}"/>`).join('')).join('')}
+ <rect x="80" y="410" width="70" height="5" rx="2.5" fill="#fff" opacity=".7"/>
+ <g class="scr-off"><rect x="14" y="14" width="202" height="412" fill="#000" opacity=".62"/>
+  <path d="M60 210l-10-60M40 260l-20 30" stroke="#22d3ee" stroke-width="2" opacity=".0"/></g>
+ <g class="crack" stroke="#fff" stroke-linecap="round" fill="none">
+  <path d="M140 250L216 196M140 250L210 300M140 250L176 426M140 250L92 426M140 250L14 330M140 250L30 190M140 250L100 14M140 250L200 14" stroke-width="1.6" opacity=".85"/>
+  <path d="M140 250l20-22 18 6 22-24M140 250l-22 14-12 26-30 8M140 250l6 30 22 18 6 40M140 250l-28-16-30 4-20-22M140 250l-4-36 14-30-6-40M140 250l30 8 26 30" stroke-width="1" opacity=".7"/>
+  <path d="M120 230l40 40M130 270l24-36M114 248h50" stroke-width=".8" opacity=".6"/>
+  <circle cx="140" cy="250" r="10" stroke-width="1.2" opacity=".8"/><circle cx="140" cy="250" r="22" stroke-width=".7" opacity=".5"/><circle cx="140" cy="250" r="3" fill="#fff" stroke="none"/>
+ </g>
+ <rect x="14" y="14" width="202" height="412" fill="url(#gls)"/>
+ <g id="scanL" opacity="0"><rect x="14" y="0" width="202" height="24" fill="url(#scanG)"/></g>
+</g>
+<rect x="86" y="24" width="58" height="18" rx="9" fill="#05070b"/><circle cx="133" cy="33" r="4" fill="#1b2433"/><circle cx="133" cy="33" r="1.6" fill="#3b82f6" opacity=".7"/>`;
+let fixed=false;
+$('fix').addEventListener('click',()=>{const b=$('fix'),p=$('phone');
+  if(fixed){fixed=false;p.classList.remove('fixed');b.classList.remove('ok');b.innerHTML=ic(I.WRENCH)+'Consertar a tela';p.setAttribute('aria-label','Celular com a tela trincada');return}
+  b.innerHTML='<span class="spin"></span>Consertando…';const s=$('scanL');s.setAttribute('opacity',1);s.classList.remove('scan');void s.getBBox();s.classList.add('scan');
+  setTimeout(()=>{fixed=true;p.classList.add('fixed');s.setAttribute('opacity',0);b.classList.add('ok');b.innerHTML='✓ Tela nova! Ver de novo';p.setAttribute('aria-label','Celular com a tela consertada')},1200)});
+
+/* ===== orçamento ===== */
+const BR={'iPhone':[1.8,[['iPhone 11',1],['iPhone 12',1.15],['iPhone 13',1.3],['iPhone 14',1.5],['iPhone 15',1.75]]],
+'Samsung':[1.2,[['Galaxy A14',.8],['Galaxy A34',1],['Galaxy A54',1.15],['Galaxy S22',1.6],['Galaxy S23',1.8]]],
+'Motorola':[1,[['Moto G13',.85],['Moto G23',.9],['Moto G54',1],['Moto G84',1.15],['Edge 40',1.5]]],
+'Xiaomi':[1,[['Redmi 12',.85],['Redmi Note 12',1],['Redmi Note 13',1.1],['Poco X6',1.25],['Xiaomi 13',1.6]]],
+'Outra marca':[1,[['Outro modelo',1]]]};
+const PB=[['tela','Tela quebrada ou sem imagem','SCREEN',190,'1 hora'],['bateria','Bateria que acaba rápido','BATT',110,'40 minutos'],['conector','Não carrega','PLUG',80,'1 hora'],['camera','Câmera com defeito','CAM',140,'1 a 2 horas'],['traseira','Vidro de trás quebrado','BACK',120,'2 horas'],['som','Som ou microfone ruim','SPK',90,'1 hora'],['agua','Caiu na água','WATER',0,'24 horas'],['liga','Não liga','POWER',0,'até 24 horas'],['sistema','Travando ou lento','CODE',60,'2 horas']];
+let br='Samsung',md=1,pb=null;
+$('brands').innerHTML=Object.keys(BR).map(b=>`<button type="button" data-br="${b}" aria-pressed="${b===br}">${b}</button>`).join('');
+$('probs').innerHTML=PB.map(([k,n,i])=>`<button class="pb" type="button" data-pb="${k}" aria-pressed="false">${ic(I[i])}<span>${n}</span></button>`).join('');
+function models(){$('model').innerHTML=BR[br][1].map(([m],i)=>`<option value="${i}" ${i===md?'selected':''}>${m}</option>`).join('')}
+function quote(){
+  [...$('brands').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));
+  document.querySelectorAll('.pb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pb===pb));
+  const r=$('res');if(!pb){r.classList.remove('on');return}
+  const [k,n,,base,time]=PB.find(x=>x[0]===pb),mn=BR[br][1][md][0],f=BR[br][0]*BR[br][1][md][1];
+  let price;if(!base)price=`<small>Avaliação</small>Grátis`;else{const v=base*f,lo=Math.round(v*.9/10)*10-0,hi=Math.round(v*1.15/10)*10;price=`<small>Estimativa</small>${money(lo)} a ${money(hi)}`}
+  r.innerHTML=`<div class="pr">${price}</div><div class="facts"><span>${ic(I.SCREEN)}${mn}</span><span>${ic(I.CLK)}Pronto em ${time}</span><span>${ic(I.SHIELD)}Garantia de 90 dias</span></div>
+  <button class="b" type="button" id="book" style="width:100%">${ic(I.WA)}Agendar pelo WhatsApp</button>
+  <p>${base?'Valor estimado. O preço final a gente confirma ao ver o aparelho, sem compromisso.':'Primeiro a gente avalia o aparelho de graça, depois passa o valor do conserto.'}</p>`;
+  r.classList.remove('on');void r.offsetWidth;r.classList.add('on');
+  $('book').addEventListener('click',()=>{const b=$('book');b.innerHTML='<span class="spin"></span>Preparando…';
+    setTimeout(()=>{b.classList.add('ok');b.textContent='✓ Abrindo o WhatsApp';wa(`Olá, ${NAME}! Fiz o orçamento pelo site:\n\nAparelho: ${mn}\nProblema: ${n}\n${r.querySelector('.pr').innerText.replace('\n',': ')}\n\nQuero agendar o conserto. Qual o melhor horário?`);setTimeout(()=>{b.classList.remove('ok');b.innerHTML=ic(I.WA)+'Agendar pelo WhatsApp'},2200)},700)})}
+$('brands').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(!b)return;br=b.dataset.br;md=Math.min(1,BR[br][1].length-1);models();quote()});
+$('model').addEventListener('change',e=>{md=+e.target.value;quote()});
+$('probs').addEventListener('click',e=>{const b=e.target.closest('[data-pb]');if(!b)return;pb=b.dataset.pb;quote()});
+models();
+
+/* ===== acompanhar ===== */
+const OS={TC1234:{ap:'Galaxy A34',sv:'Troca de tela',st:2,in:'Entrou hoje às 9h40'}};
+const STEPS=[['Recebido','Aparelho chegou na loja'],['Em análise','Técnico avaliando o defeito'],['Em conserto','Trocando a peça'],['Testes','Testando tela, toque e câmera'],['Pronto pra retirar','Pode vir buscar!']];
+function find(){const c=$('code').value.trim().toUpperCase().replace(/\s/g,''),o=OS[c];
+  if(!o){const f=$('code');f.classList.remove('bad');void f.offsetWidth;f.classList.add('bad');$('err').classList.add('on');$('tl').classList.remove('on');return}
+  $('err').classList.remove('on');$('code').classList.remove('bad');
+  $('tl').innerHTML=`<div class="tlh"><b>${o.ap} · ${o.sv}</b><span>${o.in}</span></div><ol>${STEPS.map(([t,d],i)=>`<li class="${i<o.st?'dn':i===o.st?'now':''}"><i></i><b>${t}</b><small>${i===o.st?'Agora: ':''}${d}</small></li>`).join('')}</ol>`;
+  const t=$('tl');t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+$('find').addEventListener('click',find);
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')find()});
+$('demo').addEventListener('click',()=>{$('code').value='TC1234';find()});
+
+/* ===== serviços e acessórios ===== */
+const SV=[['SCREEN','Troca de tela','Tela original ou de primeira linha, com película de brinde.','a partir de R$ 150'],['BATT','Troca de bateria','Celular volta a durar o dia todo.','a partir de R$ 90'],['PLUG','Conector de carga','Pra quando o cabo fica mexendo ou não carrega.','a partir de R$ 70'],['WATER','Celular molhado','Limpeza interna pra salvar o aparelho. Traga desligado!','avaliação grátis'],['CODE','Sistema e backup','Formatação, atualização e cópia das suas fotos.','a partir de R$ 50'],['CAM','Câmera e som','Câmera embaçada, alto-falante ou microfone.','a partir de R$ 80']];
+$('sv').innerHTML=SV.map(([i,t,d,p])=>`<div class="rv">${ic(I[i])}<h3>${t}</h3><p>${d}</p><b><small>${p}</small></b></div>`).join('');
+const AC=[['Película 3D','Vidro com borda colorida',25,'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M5 5v14M19 5v14"/>'],['Capinha','Vários modelos e cores',30,'<rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="9.5" cy="6" r="1.4"/>'],['Carregador turbo','Com cabo, 25 W',60,'<path d="M7 3h10v8a5 5 0 0 1-10 0zM10 3V1M14 3V1M12 16v6"/><path d="M12 6l-2 3h4l-2 3"/>'],['Fone sem fio','Bluetooth, com estojo',80,'<path d="M5 14a7 7 0 0 1 14 0M5 14v4a2 2 0 0 0 4 0v-3a2 2 0 0 0-4 0M19 14v4a2 2 0 0 1-4 0v-3a2 2 0 0 1 4 0"/>']];
+$('acc').innerHTML=AC.map(([n,d,p,i],k)=>`<div class="ac rv">${ic(i,1.6)}<b>${n}</b><small>${d}</small><strong>${money(p)}</strong><button type="button" data-ac="${k}">Reservar</button></div>`).join('');
+$('acc').addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b)return;const [n,d]=AC[+b.dataset.ac];b.textContent='✓ Abrindo o WhatsApp';wa(`Olá, ${NAME}! Quero reservar: ${n} (${d}). Meu celular é o: `);setTimeout(()=>b.textContent='Reservar',2000)});
+
+/* ===== outros ===== */
+function wa(t){const u=(PHONE?'https://wa.me/'+PHONE:'https://api.whatsapp.com/send')+'?text='+encodeURIComponent(t);const w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u}
+let tt;function toast(t){const o=$('toast');o.textContent=t;o.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>o.classList.remove('on'),2000)}
+document.querySelectorAll('[data-wa]').forEach(b=>b.addEventListener('click',()=>wa(`Olá, ${NAME}! Vi o site e queria um orçamento pro meu celular.`)));
+$('fab').addEventListener('click',()=>wa(`Olá, ${NAME}! Vi o site e queria um orçamento pro meu celular.`));
+let ws;addEventListener('scroll',()=>{$('fab').classList.add('hide');clearTimeout(ws);ws=setTimeout(()=>$('fab').classList.remove('hide'),900)},{passive:true});
+$('map').addEventListener('click',()=>toast('No site da loja, abre o Google Maps.'));
+$('insta').addEventListener('click',()=>toast('No site da loja, abre o Instagram.'));
+$('goO').addEventListener('click',e=>{e.preventDefault();$('orc').scrollIntoView({behavior:'smooth'})});
+(()=>{const h=new Date().getHours(),on=h>=OPEN[0]&&h<OPEN[1],st=$('st');st.classList.toggle('off',!on);st.querySelector('span').textContent=on?'Aberto agora':'Abre às 9h'})();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+}
+</script>
+</body>
+</html>
