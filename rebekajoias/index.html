@@ -95,6 +95,7 @@ section{padding:44px 0 8px}
 @media (hover:hover){.card:hover .ph img{transform:scale(1.05)}}
 .it .mini img{width:100%;height:100%;object-fit:cover;border-radius:14px}
 .it .mini.pho{background:#000}
+.swp{position:absolute;left:10px;bottom:10px;z-index:2;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #ffffff33;background:#0b0a08b3;color:#f2eadc;font-size:13px;font-weight:500;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .slv{filter:grayscale(1) brightness(1.12) contrast(1.08)}
 @media (hover:hover){.card:hover .ph svg{transform:scale(1.05) rotate(-2deg)}}
 .tag{z-index:2;position:absolute;top:12px;left:12px;background:var(--e);color:var(--g2);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
@@ -385,7 +386,7 @@ const P=[
  {id:5,c:'Colares',n:'Colar Coração',d:'Pingente de coração com pedra rosa.',t:'coracao',g:'r',p:94.9,grav:1,img:{o:'coracao'},only:'o'},
  {id:6,c:'Brincos',n:'Brinco Gota Safira',d:'Pedra azul em gota com brilhos no topo.',t:'brinco',g:'b',p:89.9,img:{o:'safira'},only:'o'},
  {id:7,c:'Brincos',n:'Argola Média',d:'A argola que vai do trabalho à festa.',t:'argola',g:'w',p:59.9,img:{o:'argola',p:'argola'}},
- {id:8,c:'Colares',n:'Colar Bola Dourada',d:'Corrente veneziana com bola lisa e polida.',t:'colar',g:'w',p:79.9,tag:'Novo',img:{o:'bola'},only:'o',tam:['40 cm','45 cm','50 cm']},
+ {id:8,c:'Colares',n:'Colar Bola Dourada',d:'Corrente veneziana com bola lisa e polida.',t:'colar',g:'w',p:79.9,tag:'Novo',img:{o:'bola'},real:'bola-real',only:'o',tam:['40 cm','45 cm','50 cm']},
  {id:9,c:'Pulseiras',n:'Pulseira de Pérolas',d:'Pérolas delicadas com fecho regulável.',t:'pulseira',g:'p',p:119.9,img:{o:'perolas',p:'perolas'}},
  {id:10,c:'Alianças',n:'Par de Alianças',d:'Par com gravação dos nomes por dentro.',t:'alianca',g:'w',p:249.9,tag:'Par',aro:1,grav:1,img:{o:'aliancas',p:'aliancas'}}
 ];
@@ -398,7 +399,7 @@ const sel={};P.forEach(p=>sel[p.id]={m:p.only||(p.img?'o':'p'),aro:16,grav:'',ta
 function price(p){const k=p.only?1:MET[sel[p.id].m].k;return k>1?Math.round(p.p*k)-.1:p.p}
 function chips(){$('#chips').innerHTML=(favs.size?[...CATS,'Favoritos']:CATS).map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';chips();grid()">${c}</button>`).join('')}
 function card(p){const s=sel[p.id],pr=price(p);return`<article class="card" id="c${p.id}">
- <div class="ph${p.img?' pho':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav ${favs.has(p.id)?'on':''}" aria-label="Favoritar" onclick="fav(${p.id},this)"><svg viewBox="0 0 24 24" fill="${favs.has(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${pic(p,s.m)}</div>
+ <div class="ph${p.img?' pho':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav ${favs.has(p.id)?'on':''}" aria-label="Favoritar" onclick="fav(${p.id},this)"><svg viewBox="0 0 24 24" fill="${favs.has(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${pic(p,s.m)}${p.real?`<button class="swp" onclick="swapReal(${p.id},this)">Ver foto real</button>`:''}</div>
  <div class="bd"><h3>${p.n}</h3><p class="ds">${p.d}</p>
  <div class="met">${Object.entries(MET).filter(([k])=>!p.only||k===p.only).map(([k,v])=>`<button class="${s.m===k?'on':''}" onclick="setM(${p.id},'${k}')"><i style="background:linear-gradient(135deg,${v.c[0]},${v.c[2]})"></i>${v.n}</button>`).join('')}</div>
  ${p.aro?`<label class="opt">Aro <select onchange="sel[${p.id}].aro=+this.value">${[...Array(15)].map((_,i)=>`<option ${12+i===s.aro?'selected':''}>${12+i}</option>`).join('')}</select></label>`:''}
@@ -420,6 +421,7 @@ function add(id,b){if(b.classList.contains('ld'))return;const p=P.find(x=>x.id==
   if(f)f.q++;else cart.push({k:key,id,m:s.m,aro:p.aro?s.aro:null,tam:p.tam?s.tam:'',grav:s.grav||'',q:1,pr:price(p)});
   save();cart_ui();b.classList.remove('ld');b.classList.add('dn');b.querySelector('.tx2').innerHTML='✓ Na sacola';
   setTimeout(()=>{b.classList.remove('dn');b.querySelector('.tx2').innerHTML='Colocar na sacola'},1500)},600)}
+function swapReal(id,b){const p=P.find(x=>x.id===id),img=b.parentElement.querySelector('img'),real=img.dataset.r!=='1';img.src='img/'+(real?p.real:p.img.o)+'.jpg';img.dataset.r=real?'1':'';b.textContent=real?'Ver na vitrine':'Ver foto real'}
 function badge(){$('#fc').textContent=favs.size||''}
 function sub(){return cart.reduce((a,x)=>a+x.pr*x.q,0)}
 function disc(){const c=$('#cp').value.trim().toUpperCase(),s=sub();let d=0;if(c==='REBEKA10')d+=s*.1;if(pay==='Pix')d+=(s-d)*.05;return d}
