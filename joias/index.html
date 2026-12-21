@@ -84,13 +84,13 @@ section{padding:44px 0 8px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:15px}
 .chip.on{background:var(--e);border-color:var(--e);color:var(--g2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s,box-shadow .3s}
 .card.in{opacity:1;transform:none}
 .card:active{transform:translateY(-3px);box-shadow:0 14px 30px #0b221c1f}
 .ph{position:relative;aspect-ratio:1/0.86;background:radial-gradient(circle at 50% 42%,#fffaf0 0,#efe7d6 70%);display:grid;place-items:center}
 .ph svg{width:70%;height:auto;transition:transform .5s}
-.ph.pho{background:radial-gradient(circle at 50% 45%,#1b1a17 0,#000 75%)}
+.ph.pho{background:#000;aspect-ratio:1/.94}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s}
 @media (hover:hover){.card:hover .ph img{transform:scale(1.05)}}
 .it .mini img{width:100%;height:100%;object-fit:cover;border-radius:14px}
@@ -376,31 +376,31 @@ function art(type,m,gem){const[a,da]=grad(m),[b,db]=gemG(gem||'w');const d=`<def
  return`<svg viewBox="0 0 120 120">${d}${s}</svg>`}
 // produtos
 const P=[
- {id:1,c:'Anéis',n:'Anel Brilho Eterno',d:'Pedra central com cravejado nas laterais.',t:'anel',g:'w',p:119.9,tag:'Mais vendido',aro:1,img:{o:'a1',p:'a4'}},
- {id:2,c:'Anéis',n:'Solitário Clássico',d:'Quatro garras e aro liso. O anel de pedido.',t:'solitario',g:'w',p:99.9,aro:1,img:{o:'a3',p:'a3'}},
- {id:11,c:'Anéis',n:'Solitário Imperial',d:'Seis garras que deixam a pedra mais alta.',t:'solitario',g:'w',p:109.9,tag:'Novo',aro:1,img:{o:'a5',p:'a5'}},
- {id:12,c:'Anéis',n:'Anel Princesa',d:'Pedra grande, seis garras e aro cravejado.',t:'anel',g:'w',p:139.9,aro:1,img:{o:'a2',p:'a2'}},
- {id:3,c:'Anéis',n:'Anel Esmeralda',d:'Pedra verde que combina com tudo.',t:'anel',g:'g',p:109.9,aro:1},
- {id:4,c:'Colares',n:'Colar Ponto de Luz',d:'Corrente fina com pingente de cristal.',t:'colar',g:'w',p:99.9,tag:'Mais vendido'},
- {id:5,c:'Colares',n:'Colar Coração',d:'Pingente de coração com pedra rosa.',t:'coracao',g:'r',p:94.9,grav:1},
- {id:6,c:'Brincos',n:'Brinco Gota Safira',d:'Leve, elegante e com pedra azul.',t:'brinco',g:'b',p:79.9},
- {id:7,c:'Brincos',n:'Argola Média',d:'A argola que vai do trabalho à festa.',t:'argola',g:'w',p:59.9},
+ {id:1,c:'Anéis',n:'Anel Brilho Eterno',d:'Pedra central com cravejado nas laterais.',t:'anel',g:'w',p:119.9,tag:'Mais vendido',aro:1,img:{o:'a1',p:'a4'},vit:'a1'},
+ {id:2,c:'Anéis',n:'Solitário Clássico',d:'Quatro garras e aro liso. O anel de pedido.',t:'solitario',g:'w',p:99.9,aro:1,img:{o:'classico',p:'classico'},vit:'a3'},
+ {id:11,c:'Anéis',n:'Solitário Imperial',d:'Seis garras que deixam a pedra mais alta.',t:'solitario',g:'w',p:109.9,tag:'Novo',aro:1,img:{o:'imperial',p:'imperial'},vit:'a5'},
+ {id:12,c:'Anéis',n:'Anel Princesa',d:'Pedra quadrada e aro cravejado de brilhos.',t:'anel',g:'w',p:139.9,aro:1,img:{o:'princesa',p:'princesa'},vit:'a2'},
+ {id:3,c:'Anéis',n:'Anel Esmeralda',d:'Pedra verde retangular em prata 925.',t:'anel',g:'g',p:109.9,aro:1,img:{p:'esmeralda'},only:'p'},
+ {id:4,c:'Colares',n:'Colar Ponto de Luz',d:'Corrente fina com pingente de cristal.',t:'colar',g:'w',p:99.9,tag:'Mais vendido',img:{o:'colar',p:'colar'}},
+ {id:5,c:'Colares',n:'Colar Coração',d:'Pingente de coração com pedra rosa.',t:'coracao',g:'r',p:94.9,grav:1,img:{o:'coracao'},only:'o'},
+ {id:6,c:'Brincos',n:'Brinco Gota Safira',d:'Pedra azul em gota com brilhos no topo.',t:'brinco',g:'b',p:89.9,img:{o:'safira'},only:'o'},
+ {id:7,c:'Brincos',n:'Argola Média',d:'A argola que vai do trabalho à festa.',t:'argola',g:'w',p:59.9,img:{o:'argola',p:'argola'}},
  {id:8,c:'Brincos',n:'Brinco de Pérola',d:'Pérola sintética com pino firme.',t:'perola',g:'p',p:69.9,tag:'Presente'},
- {id:9,c:'Pulseiras',n:'Pulseira Riviera',d:'Cristais em toda a volta do pulso.',t:'pulseira',g:'w',p:119.9},
- {id:10,c:'Alianças',n:'Par de Alianças',d:'Par com gravação dos nomes por dentro.',t:'alianca',g:'w',p:249.9,tag:'Par',aro:1,grav:1}
+ {id:9,c:'Pulseiras',n:'Pulseira de Pérolas',d:'Pérolas delicadas com fecho regulável.',t:'pulseira',g:'p',p:119.9,img:{o:'perolas',p:'perolas'}},
+ {id:10,c:'Alianças',n:'Par de Alianças',d:'Par com gravação dos nomes por dentro.',t:'alianca',g:'w',p:249.9,tag:'Par',aro:1,grav:1,img:{o:'aliancas',p:'aliancas'}}
 ];
-function pic(p,m){if(!p.img)return art(p.t,m,p.g);const f=p.img[m],slv=m==='p'&&f===p.img.o;return`<img src="img/${f}.jpg" alt="${p.n}" loading="lazy" class="${slv?'slv':''}">`}
+function pic(p,m){if(!p.img)return art(p.t,m,p.g);const f=p.img[m]||p.img.o||p.img.p,slv=m==='p'&&!p.only&&f===p.img.o&&p.img.o!=='a1';return`<img src="img/${f}.jpg" alt="${p.n}" loading="lazy" class="${slv?'slv':''}">`}
 const CATS=['Todas',...new Set(P.map(p=>p.c))];
 let cat='Todas',favs=new Set(),cart=[],gift=false,mode='Entrega',pay='Pix';
 try{const s=JSON.parse(localStorage.getItem('rebeka')||'{}');favs=new Set((s.f||[]).filter(id=>P.some(p=>p.id===id)));cart=(s.c||[]).filter(x=>x&&P.some(p=>p.id===x.id)&&x.q>0&&x.pr>0);gift=!!s.g}catch(e){favs=new Set();cart=[]}
 function save(){try{localStorage.setItem('rebeka',JSON.stringify({f:[...favs],c:cart,g:gift}))}catch(e){}}
-const sel={};P.forEach(p=>sel[p.id]={m:p.img?'o':'p',aro:16,grav:''});
+const sel={};P.forEach(p=>sel[p.id]={m:p.only||(p.img?'o':'p'),aro:16,grav:''});
 function price(p){const k=MET[sel[p.id].m].k;return k>1?Math.round(p.p*k)-.1:p.p}
 function chips(){$('#chips').innerHTML=(favs.size?[...CATS,'Favoritos']:CATS).map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';chips();grid()">${c}</button>`).join('')}
 function card(p){const s=sel[p.id],pr=price(p);return`<article class="card" id="c${p.id}">
  <div class="ph${p.img?' pho':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<button class="fav ${favs.has(p.id)?'on':''}" aria-label="Favoritar" onclick="fav(${p.id},this)"><svg viewBox="0 0 24 24" fill="${favs.has(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>${pic(p,s.m)}</div>
  <div class="bd"><h3>${p.n}</h3><p class="ds">${p.d}</p>
- <div class="met">${Object.entries(MET).map(([k,v])=>`<button class="${s.m===k?'on':''}" onclick="setM(${p.id},'${k}')"><i style="background:linear-gradient(135deg,${v.c[0]},${v.c[2]})"></i>${v.n}</button>`).join('')}</div>
+ <div class="met">${Object.entries(MET).filter(([k])=>!p.only||k===p.only).map(([k,v])=>`<button class="${s.m===k?'on':''}" onclick="setM(${p.id},'${k}')"><i style="background:linear-gradient(135deg,${v.c[0]},${v.c[2]})"></i>${v.n}</button>`).join('')}</div>
  ${p.aro?`<label class="opt">Aro <select onchange="sel[${p.id}].aro=+this.value">${[...Array(15)].map((_,i)=>`<option ${12+i===s.aro?'selected':''}>${12+i}</option>`).join('')}</select></label>`:''}
  ${p.grav?`<label class="opt">Gravação <input maxlength="20" placeholder="Ex.: Ana & João" value="${s.grav}" oninput="sel[${p.id}].grav=this.value"></label>`:''}
  <div class="pr"><b>${R(pr)}</b><small>ou 6x de ${R(pr/6)}</small></div>
@@ -450,8 +450,8 @@ let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#fab').classList.togg
 $('#gt').classList.toggle('on',gift);
 chips();grid();badge();cart_ui();
 // vitrine 3D
-(function(){const V=P.filter(p=>p.img),car=$('#car'),st=$('#stage'),n=V.length,step=360/n;let R=210,ang=0,vel=-.12,drag=false,lx=0,lt=0,idle=0;
- car.innerHTML=V.map(p=>`<div class="vc" data-id="${p.id}"><img src="img/${p.img.o}c.webp" alt="${p.n}" draggable="false"><i></i><span>${p.n}</span></div>`).join('');
+(function(){const V=P.filter(p=>p.vit),car=$('#car'),st=$('#stage'),n=V.length,step=360/n;let R=210,ang=0,vel=-.12,drag=false,lx=0,lt=0,idle=0;
+ car.innerHTML=V.map(p=>`<div class="vc" data-id="${p.id}"><img src="img/${p.vit}c.webp" alt="${p.n}" draggable="false"><i></i><span>${p.n}</span></div>`).join('');
  const cs=[...car.children];
  function size(){R=Math.min(240,Math.max(130,st.clientWidth*.36))}
  function draw(){cs.forEach((c,i)=>{const a=ang+i*step,r=a*Math.PI/180,z=Math.cos(r);const k=(z+1)/2;c.style.transform=`rotateY(${a}deg) translateZ(${R}px) rotateY(${-a}deg) scale(${(.62+.38*k).toFixed(3)})`;c.style.opacity=(.28+.72*k).toFixed(2);c.style.zIndex=Math.round(z*100)});car.style.transform='translateZ(-'+R+'px)'}
