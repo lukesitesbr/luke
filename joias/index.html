@@ -54,10 +54,13 @@ svg{display:block}
 .stage{flex:1 1 340px;position:relative;height:400px;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage:active{cursor:grabbing}
 .car{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
-.vc{position:absolute;left:-74px;top:-104px;width:148px;height:208px;border-radius:14px;overflow:hidden;background:#000;border:1px solid #ffffff1f;box-shadow:0 20px 40px #000c;transition:filter .2s}
-.vc img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.vc span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,#000d);font-family:"Bodoni Moda",serif;font-size:15px;text-align:center;color:#f4ede1}
-.floor{position:absolute;left:50%;top:76%;width:320px;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse,#d9a45f40,transparent 70%);filter:blur(6px)}
+.vc{position:absolute;left:-90px;top:-110px;width:180px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer}
+.vc img{width:100%;height:160px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 18px 14px #000b) drop-shadow(0 0 22px #d9a45f22);animation:bob 4s ease-in-out infinite}
+.vc:nth-child(2) img{animation-delay:-1s}.vc:nth-child(3) img{animation-delay:-2s}.vc:nth-child(4) img{animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.vc i{display:block;width:110px;height:16px;margin-top:4px;border-radius:50%;background:radial-gradient(ellipse,#000c,transparent 70%)}
+.vc span{margin-top:6px;font-family:"Bodoni Moda",serif;font-size:15px;font-style:italic;color:#f4ede1;white-space:nowrap;text-shadow:0 2px 8px #000}
+.floor{position:absolute;left:50%;top:62%;width:320px;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse,#d9a45f40,transparent 70%);filter:blur(6px)}
 .drag{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:#8d8170;letter-spacing:.08em}
 .glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#ecd49740,transparent 65%);animation:br 4s ease-in-out infinite}
 @keyframes br{50%{transform:scale(1.15);opacity:.6}}
@@ -378,10 +381,10 @@ $('#gt').classList.toggle('on',gift);
 chips();grid();badge();cart_ui();
 // vitrine 3D
 (function(){const V=P.filter(p=>p.img),car=$('#car'),st=$('#stage'),n=V.length,step=360/n;let R=210,ang=0,vel=-.12,drag=false,lx=0,lt=0,idle=0;
- car.innerHTML=V.map(p=>`<div class="vc" data-id="${p.id}"><img src="img/${p.img.o}.jpg" alt="${p.n}"><span>${p.n}</span></div>`).join('');
+ car.innerHTML=V.map(p=>`<div class="vc" data-id="${p.id}"><img src="img/${p.img.o}c.webp" alt="${p.n}"><i></i><span>${p.n}</span></div>`).join('');
  const cs=[...car.children];
- function size(){R=Math.min(230,Math.max(135,st.clientWidth*.4))}
- function draw(){cs.forEach((c,i)=>{const a=ang+i*step,r=a*Math.PI/180,z=Math.cos(r);c.style.transform=`rotateY(${a}deg) translateZ(${R}px)`;c.style.filter=`brightness(${(.35+.65*(z+1)/2).toFixed(2)})`;c.style.zIndex=Math.round(z*100)});car.style.transform='translateZ(-'+R+'px) rotateX(-6deg)'}
+ function size(){R=Math.min(240,Math.max(130,st.clientWidth*.36))}
+ function draw(){cs.forEach((c,i)=>{const a=ang+i*step,r=a*Math.PI/180,z=Math.cos(r);const k=(z+1)/2;c.style.transform=`rotateY(${a}deg) translateZ(${R}px) rotateY(${-a}deg) scale(${(.62+.38*k).toFixed(3)})`;c.style.filter=`brightness(${(.3+.7*k).toFixed(2)}) blur(${((1-k)*2.2).toFixed(1)}px)`;c.style.opacity=(.35+.65*k).toFixed(2);c.style.zIndex=Math.round(z*100)});car.style.transform='translateZ(-'+R+'px)'}
  function loop(){if(!drag){ang+=vel;vel+=((idle>0?0:-.12)-vel)*.03;if(idle>0)idle--}draw();requestAnimationFrame(loop)}
  st.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;lt=performance.now();vel=0;moved=0});
  let moved=0;
