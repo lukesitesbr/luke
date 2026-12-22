@@ -395,12 +395,12 @@ $('#nav').innerHTML=CATS.slice(1).map(c=>`<button onclick="setCat('${c}');go('#p
  function leve(){if(morta)return;morta=true;if(cena)setTimeout(()=>cena.parar(),1200);ab.classList.remove('viva');cl('sem')}
  const temGL=()=>{try{const g=document.createElement('canvas').getContext('webgl2');if(!g)return false;const e=g.getExtension('EXT_color_buffer_float')||g.getExtension('EXT_color_buffer_half_float');const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();return!!e}catch(e){return false}};
  let foi=false;function carrega(){if(foi)return;foi=true;const n=navigator.connection||{};if(calmo||n.saveData||/2g|3g/.test(n.effectiveType||'')||(navigator.deviceMemory||4)<=3||!temGL())return leve();
-  const s=document.createElement('script');s.src='abertura3d.js?v=3';s.async=true;s.onerror=leve;s.onload=()=>{try{Abertura3D.iniciar(cv,{zona:ab,calmo,jaPronta:true,falhou:leve,livre:()=>ab.querySelector('.tit').offsetTop/ab.offsetHeight}).then(a=>{if(morta)return a.parar();if(!cena)cena=a;cl('viva')},leve)}catch(e){leve()}};document.head.appendChild(s);
+  const s=document.createElement('script');s.src='abertura3d.js?v=4';s.async=true;s.onerror=leve;s.onload=()=>{try{Abertura3D.iniciar(cv,{zona:ab,calmo,jaPronta:true,falhou:leve,livre:()=>ab.querySelector('.tit').offsetTop/ab.offsetHeight}).then(a=>{if(morta)return a.parar();if(!cena)cena=a;cl('viva')},leve)}catch(e){leve()}};document.head.appendChild(s);
   setTimeout(()=>{if(!cena)leve()},20000)}
  // o 3D so comeca depois que a loja esta pronta e o aparelho esta livre
  const depois=()=>setTimeout(()=>{const v=()=>window.requestIdleCallback?requestIdleCallback(carrega,{timeout:1500}):carrega();if(scrollY<ab.offsetHeight*.6)v();else addEventListener('scroll',function q(){if(scrollY<ab.offsetHeight*.6){removeEventListener('scroll',q);v()}},{passive:true})},700);
  if(document.readyState=='complete')depois();else addEventListener('load',depois,{once:true});
- $('#desc').onclick=()=>{if(cena&&!calmo){cena.mergulhar();setTimeout(()=>go('#colecoes'),520)}else go('#colecoes')};
+ $('#desc').onclick=()=>{if(cena)cena.pausar(1600);go('#colecoes')};
  ['selectstart','dragstart'].forEach(t=>ab.addEventListener(t,e=>e.preventDefault()));
  const tt=ab.querySelector('.tit');addEventListener('scroll',()=>{const r=Math.min(1,scrollY/ab.offsetHeight);if(r<1){tt.style.opacity=Math.max(0,1-r*1.7);tt.style.transform=calmo?'':`translateY(${r*-46}px)`}},{passive:true})})();
 </script>
