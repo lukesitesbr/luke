@@ -56,8 +56,8 @@ h1{font-size:clamp(46px,6.300vw,88px);line-height:1.02;letter-spacing:-.02em;mar
 .car{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d}
 .vc{position:absolute;--w:clamp(210px,24vw,310px);left:calc(var(--w)/-2);top:calc(var(--w)/-2);width:var(--w);will-change:transform,opacity;cursor:pointer;text-align:center}.vc img{width:100%;aspect-ratio:1;object-fit:contain;pointer-events:none}.vc span{display:block;font:italic 400 18px var(--se);color:var(--tx);text-shadow:0 2px 10px #000}
 .floor{position:absolute;left:50%;bottom:9%;width:78%;height:90px;transform:translateX(-50%);background:radial-gradient(ellipse,#cfa7653d,#cfa76500 68%)}
-.arr{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:10px}.arr button{width:46px;height:46px;border:1px solid #cfa76559;border-radius:50%;display:grid;place-items:center;color:var(--au2);background:#0009;transition:background-color .3s}.arr button:hover{background:#cfa76526}
-@media(max-width:899px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:16px 56px;gap:14px}.hero p{font-size:17px;line-height:1.5;margin-bottom:20px}.stage{order:-1;height:286px;margin:-14px 0 0}.vc{--w:200px}.car{top:41%}.eye{margin-top:2px}h1{font-size:clamp(40px,11.500vw,60px);margin:8px 0 12px}.cta .btn{flex:1 1 200px}.ok{margin-top:34px}}
+
+@media(max-width:899px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:16px 56px;gap:14px}.hero p{font-size:17px;line-height:1.5;margin-bottom:20px}.stage{order:-1;height:256px;margin:-14px 0 0}.vc{--w:200px}.car{top:46%}.eye{margin-top:2px}h1{font-size:clamp(40px,11.500vw,60px);margin:8px 0 12px}.cta .btn{flex:1 1 200px}.ok{margin-top:34px}}
 </style>
 <div class="bar" aria-hidden="true"><div id="mq"></div></div>
 <header class="top"><div class="wrap">
@@ -85,7 +85,7 @@ h1{font-size:clamp(46px,6.300vw,88px);line-height:1.02;letter-spacing:-.02em;mar
     <button class="btn b2" onclick="wa('Olá, Rebeka Semi Joias! Quero tirar uma dúvida sobre as peças.')"><svg class="i f" viewBox="0 0 24 24"><use href="#wpp"/></svg>Tirar dúvida</button></div>
     <div class="ok"><div><b id="np">32</b><span>peças na coleção</span></div><div><b>18k</b><span>folheado a ouro</span></div><div><b>1 ano</b><span>de garantia</span></div></div>
   </div>
-  <div class="stage" id="stage" aria-label="Vitrine giratória"><div class="floor"></div><div class="car" id="car"></div><div class="arr"><button id="va" aria-label="Peça anterior"><svg class="i" viewBox="0 0 24 24"><use href="#esq"/></svg></button><button id="vp" aria-label="Próxima peça"><svg class="i" viewBox="0 0 24 24"><use href="#dir"/></svg></button></div></div>
+  <div class="stage" id="stage" aria-label="Vitrine giratória"><div class="floor"></div><div class="car" id="car"></div></div>
 </div></div>
 
 <style>
@@ -356,10 +356,9 @@ $('#nav').innerHTML=CATS.slice(1).map(c=>`<button onclick="setCat('${c}');go('#p
  function draw(){cs.forEach((c,i)=>{const a=ang+i*step,z=Math.cos(a*Math.PI/180),k=(z+1)/2;c.style.transform=`rotateY(${a}deg) translateZ(${R3}px) rotateY(${-a}deg) scale(${(.5+.5*k).toFixed(3)})`;c.style.opacity=(k<.12?0:.10+.90*k*k).toFixed(2);c.style.zIndex=Math.round(z*100);c.lastElementChild.style.opacity=Math.max(0,(k-.9)*10).toFixed(2)});car.style.transform='translateZ(-'+R3+'px)'}
  function loop(){raf=0;if(!on||document.hidden)return;if(!drag){if(alvo!==null){ang+=(alvo-ang)*.09;if(Math.abs(alvo-ang)<.05){ang=alvo;alvo=null;idle=200}}else if(Math.abs(vel)>.05){ang+=vel;vel*=.94;if(Math.abs(vel)<=.05)alvo=Math.round(ang/step)*step}else if(idle>0)idle--;else if(!calmo)alvo=(Math.round(ang/step)-1)*step}draw();raf=requestAnimationFrame(loop)}
  function wake(){if(!raf&&on&&!document.hidden)raf=requestAnimationFrame(loop)}
- const vai=d=>{alvo=(Math.round((alvo??ang)/step)+d)*step;vel=0;wake()};$('#va').onclick=()=>vai(1);$('#vp').onclick=()=>vai(-1);
  new IntersectionObserver(es=>{on=es[0].isIntersecting;wake()}).observe(st);document.addEventListener('visibilitychange',wake);
  ['contextmenu','selectstart','dragstart'].forEach(t=>st.addEventListener(t,e=>e.preventDefault()));
- st.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('.arr'))return;drag=true;alvo=null;lx=e.clientX;vel=0;moved=0});
+ st.addEventListener('pointerdown',e=>{if(e.button>0)return;drag=true;alvo=null;lx=e.clientX;vel=0;moved=0});
  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;ang+=dx*.32;moved+=Math.abs(dx);vel=dx*.32;lx=e.clientX});
  addEventListener('pointercancel',()=>{drag=false;alvo=Math.round(ang/step)*step});
  addEventListener('pointerup',e=>{if(!drag)return;drag=false;if(moved<6){const c=e.target.closest&&e.target.closest('.vc');if(c)abrir(+c.dataset.id)}if(Math.abs(vel)<=.05)alvo=Math.round(ang/step)*step});
