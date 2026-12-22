@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Colorir</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noimageindex"><meta name="referrer" content="no-referrer">
+<style>html,body{height:100%}body{margin:0;background:#c6b2f0;color:#35195e;font:600 19px/1.4 system-ui,sans-serif;display:grid;place-items:center;text-align:center}p{max-width:300px;padding:0 20px}i{display:block;width:200px;height:12px;border-radius:6px;background:#fff;overflow:hidden;margin:0 auto 14px}b{display:block;height:100%;width:0;background:#e0602a;transition:width .2s}</style></head>
+<body><main><i><b id="b"></b></i><p id="m" role="status">Abrindo</p></main>
+<script>
+// O conteúdo fica cifrado (AES-GCM) em dados.bin. A chave vem só no final do link, depois do #, e nunca vai para o servidor.
+(async()=>{const m=document.getElementById('m'),b=document.getElementById('b'),N='colorir-chave';let c=location.hash.slice(1);
+try{if(c)localStorage.setItem(N,c);else c=localStorage.getItem(N)||''}catch(e){}
+if(!/^[\w-]{22}$/.test(c)){m.textContent='Link incompleto. Peça o link inteiro para quem te mandou.';return}
+let d;try{const r=await fetch('dados.bin');if(!r.ok)throw 0;const t=+r.headers.get('content-length')||0,l=r.body.getReader(),p=[];let n=0;for(;;){const x=await l.read();if(x.done)break;p.push(x.value);n+=x.value.length;if(t)b.style.width=Math.min(100,100*n/t)+'%'}d=new Uint8Array(await new Blob(p).arrayBuffer())}catch(e){m.textContent='Sem internet agora. Tente abrir de novo.';return}
+try{const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)));document.open();document.write(h);document.close()}
+catch(e){try{localStorage.removeItem(N)}catch(x){}m.textContent='Esse link não está certo. Peça o link de novo.'}})();
+</script></body></html>
