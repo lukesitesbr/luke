@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pausa Massagens | Escolha e agende pelo WhatsApp</title>
+<meta name="claude:search" content="Modelo de site para estúdio de massagem. Mostra seis tipos de massagem com preço, pressão e duração, um mapa do corpo que sugere a massagem pelo lugar que incomoda e um agendamento que monta a mensagem do WhatsApp. Fundo ameixa e coral, com pedras quentes, velas, toalhas e flores em 3D realista.">
+<meta name="description" content="Massagem relaxante, pedras quentes, profunda, drenagem linfática, trouxinhas de ervas e vela. Veja qual combina com você e agende pelo WhatsApp.">
+<meta name="theme-color" content="#24131a">
+<link rel="canonical" href="https://lukesitesbr.github.io/luke/massagem/">
+<meta property="og:url" content="https://lukesitesbr.github.io/luke/massagem/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pausa Massagens">
+<meta property="og:description" content="Toque onde está pesando e veja qual massagem combina com você.">
+<meta property="og:image" content="https://lukesitesbr.github.io/luke/massagem/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;src:url(fontes/jost.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{color-scheme:light;--noite:#24131a;--ameixa:#3c1d2b;--coral:#f08a62;--pele:#f7dfd0;--claro:#fff8f3;--suave:#6b4a50}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--noite);color:var(--noite);font:400 18px/1.5 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.06;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,64px)}p{margin:0}img{display:block;max-width:100%}b,strong{font-weight:600}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.w{max-width:1140px;margin:0 auto;padding-inline:clamp(20px,5vw,40px)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 26px;border:0;border-radius:99px;background:var(--coral);color:var(--noite);font:600 18px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s}
+.b:hover{filter:brightness(1.07)}.b:active{transform:scale(.96)}.i{width:22px;height:22px;flex:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--noite)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.capa{position:relative;overflow:hidden;color:#fff;padding-bottom:clamp(36px,6vw,70px)}
+.capa::before,.capa::after{content:"";position:absolute;width:58vmax;height:58vmax;border-radius:50%;animation:vai 18s ease-in-out infinite alternate}
+.capa::before{background:radial-gradient(closest-side,#f08a6280,#f08a6200);right:-18vmax;top:-18vmax}
+.capa::after{background:radial-gradient(closest-side,#8c3a6590,#8c3a6500);left:-24vmax;bottom:-26vmax;animation-delay:-8s}
+@keyframes vai{to{transform:translate(-6vmax,6vmax) scale(1.14)}}
+.capa>*{position:relative;z-index:1}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.marca{color:#fff;font-size:28px;font-weight:500;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px}.marca svg{width:32px;height:32px;color:var(--coral)}
+.topo .b{min-height:46px;font-size:16px;padding:8px 20px}
+.cols{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;padding-top:clamp(16px,4vw,40px)}
+.txt{flex:1 1 400px}.txt h1{font-size:clamp(52px,7.6vw,92px)}
+.txt>p{font-size:20px;color:#f3dcd6;max-width:34ch;margin:20px 0 28px}
+.ac{display:flex;flex-wrap:wrap;gap:12px}
+.vidro{color:#fff;background:linear-gradient(135deg,#ffffff42,#ffffff14 45%,#ffffff2e);box-shadow:inset 0 1px 1px #ffffff96,inset 0 -1px 1px #ffffff30,0 8px 24px #0004;-webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
+.palco{flex:1 1 320px;position:relative;display:grid;place-items:center;height:570px;perspective:1200px}
+.pc{position:absolute;width:auto;animation:boia 8s ease-in-out infinite}
+.p1{height:200px;left:-34px;bottom:-6px;z-index:2}.p2{height:190px;right:-22px;bottom:12px;z-index:2;animation-delay:-3s}.p3{height:170px;right:-6px;top:22px;animation-delay:-5s}.p4{height:180px;left:-16px;top:60px;animation-delay:-6.5s}
+@keyframes boia{50%{transform:translateY(-12px)}}
+.cel{position:relative;width:250px;height:510px;padding:9px;border-radius:40px;background:#17100f;transform-style:preserve-3d;animation:gira 10s ease-in-out infinite;box-shadow:0 0 0 2px #5b4246,0 36px 70px #0009}
+.cel::before{content:"";position:absolute;inset:0;border-radius:40px;transform:translateZ(-14px);background:#0c0708;box-shadow:0 0 0 2px #35262a}
+@keyframes gira{0%,100%{transform:rotateY(22deg) rotateX(6deg)}50%{transform:rotateY(-22deg) rotateX(3deg) translateY(-12px)}}
+.tela{position:absolute;inset:9px;border-radius:31px;overflow:hidden;background:var(--claro);color:var(--noite);transform:translateZ(1px);font-size:14px;line-height:1.3}
+.tela .f{height:190px;background:var(--coral);display:grid;place-items:center;padding-top:18px}.tela .f img{height:180px;width:auto}
+.tela .c{padding:14px 16px;display:grid;gap:11px}.tela strong{font-size:22px;letter-spacing:-.02em;line-height:1.05}
+.tela .d{display:flex;gap:6px}.tela .d i{flex:1;font-style:normal;text-align:center;border-radius:12px;padding:7px 0;background:var(--pele)}.tela .d .on{background:var(--noite);color:#fff}
+.tela .bt{border-radius:99px;background:var(--coral);text-align:center;font-weight:600;padding:12px;font-size:15px}
+@media (max-width:800px){.palco{height:500px;margin-inline:-8px}.cel{width:226px;height:462px}.p1{height:150px;left:-20px}.p2{height:150px;right:-20px}.p3{height:128px;right:-10px}.p4{height:140px;left:-22px}.ac .b{flex:1 1 220px}}
+</style>
+<section class="capa" id="inicio">
+<div class="w topo"><a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#lotus"/></svg>Pausa</a><a class="b vidro" href="#agendar">Agendar</a></div>
+<div class="w cols">
+<div class="txt"><h1>Onde está pesando hoje?</h1>
+<p>Toque no lugar que incomoda, veja a massagem que combina e agende pelo WhatsApp.</p>
+<div class="ac"><a class="b" href="#corpo">Descobrir a minha</a><a class="b vidro" href="#massagens">Ver as massagens</a></div><p id="prazo" hidden></p></div>
+<div class="palco" aria-hidden="true">
+<img class="pc p4" src="img/flor.webp" width="560" height="560" alt=""><img class="pc p3" src="img/oleo.webp" width="560" height="560" alt="">
+<div class="cel"><div class="tela"><div class="f"><img src="img/pedras.webp" width="560" height="560" alt=""></div><div class="c"><strong>Pedras quentes</strong><span>60 minutos, toque leve a médio</span><div class="d"><i>Qui</i><i class="on">Sex</i><i>Sáb</i></div><div class="d"><i>Manhã</i><i class="on">Tarde</i><i>Noite</i></div><div class="bt">Agendar</div></div></div></div>
+<img class="pc p1" src="img/toalhas.webp" width="560" height="560" alt=""><img class="pc p2" src="img/vela.webp" width="560" height="560" alt="">
+</div></div></section>
+
+<style>
+.barra{position:sticky;top:0;z-index:20;background:#24131ad4;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-block:1px solid #ffffff1f}
+.barra div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:9px}
+.barra a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;color:#fff;font-weight:500;font-size:16px;text-decoration:none;box-shadow:inset 0 0 0 1px #ffffff45}
+.barra a.on{background:var(--coral);color:var(--noite);box-shadow:none}
+.corpo{background:var(--ameixa);color:#fff;padding-block:clamp(52px,8vw,96px)}
+.corpo .w{display:grid;grid-template:"h" "f" "r"/minmax(0,1fr);gap:26px 70px}.corpo .h{grid-area:h}.corpo .fig{grid-area:f}.corpo .res{grid-area:r;align-self:start}@media (min-width:800px){.corpo .w{grid-template:"f h" auto "f r" 1fr/minmax(0,.8fr) minmax(0,1.2fr)}.corpo .h{padding-top:40px}}
+.corpo h2+p{margin-top:12px;color:#f3dcd6;max-width:40ch}
+.fig{position:relative;width:190px;margin:0 auto}@media (min-width:800px){.fig{width:226px}}.fig svg.c{display:block;width:100%;height:auto}
+.pt{position:absolute;width:50px;height:50px;margin:-25px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.pt::before{content:"";width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--noite);box-sizing:content-box;transition:.35s cubic-bezier(.3,1.8,.5,1)}
+.pt::after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid #fff;animation:onda 2.4s infinite;opacity:0}
+@keyframes onda{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.pt[aria-pressed=true]::before{background:var(--noite);border-color:#fff;transform:scale(1.15)}
+.res{scroll-margin:90px;background:var(--pele);color:var(--noite);border-radius:28px;overflow:hidden;}
+.res .t{display:grid;grid-template-columns:120px 1fr;gap:6px;align-items:center;padding:16px 22px 0 8px}.res img{height:132px;width:auto}
+.res small{font-size:16px;color:var(--suave)}.res h3{font-size:30px}
+.res .d{padding:8px 22px 22px;display:grid;gap:14px}
+.pres{display:flex;align-items:center;gap:6px;font-size:16px}.pres i{width:26px;height:8px;border-radius:9px;background:#24131a2e}.pres i.ch{background:var(--noite)}.pres span{margin-right:6px}
+</style>
+<nav class="barra" aria-label="Seções"><div class="w"><a href="#corpo">Qual combina</a><a href="#massagens">Massagens</a><a href="#sessao">A sessão</a><a href="#agendar">Agendar</a><a href="#duvidas">Dúvidas</a></div></nav>
+<main>
+<section class="corpo" id="corpo"><div class="w">
+<div class="h"><h2>Toque no lugar que mais incomoda</h2><p>A sugestão é um ponto de partida. O profissional ajusta tudo na hora, com você.</p></div>
+<div class="fig" id="fig"><svg class="c" viewBox="28 6 144 462" role="img" aria-label="Desenho de um corpo de costas"><defs><path id="m" d="M99.500 58 L109 58 C109 74 112 79 124 83 C142 88 150 94 153 112 C157 140 160 165 163 190 C166 212 170 228 170 243 C170 255 160 257 158 246 C155 228 148 212 145 190 C142 170 139 150 136 134 C134 160 129 176 129 192 C130 210 137 222 137 246 C138 287 130 315 129 340 C130 370 124 405 120 436 C121 447 129 455 124 460 C116 464 107 462 107 452 C108 420 105 380 106 345 C106 310 103 285 99.500 262 Z"/></defs><g fill="#f08a62"><use href="#m"/><use href="#m" transform="matrix(-1 0 0 1 200 0)"/><ellipse cx="100" cy="37" rx="19.500" ry="25"/></g><g fill="none" stroke="#3c1d2b" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M100 84V214M80 104q6 16 13 24M120 104q-6 16-13 24M100 262V300"/></g></svg></div>
+<div class="res" id="res" aria-live="polite"></div>
+</div></section>
+
+<style>
+.mas{background:var(--pele);padding-block:clamp(52px,8vw,96px)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:30px}
+.s{position:relative;border-radius:28px;overflow:hidden;background:var(--claro);transition:transform .3s,box-shadow .3s}
+.js .s.rv.in:hover,.s:active{transform:translateY(-6px);box-shadow:0 22px 40px #6b2f1f33}
+.s .ab{display:block;width:100%;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.s .q{height:228px;display:grid;place-items:center;overflow:hidden}.s .q img{height:216px;width:auto;transition:transform .5s}.s:hover .q img{transform:scale(1.06)}
+.s .y{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 22px 22px}.s h3{font-size:27px}.s .y p{grid-column:1/-1;color:var(--suave);font-size:17px;line-height:1.4}.s .y b{font-size:19px;align-self:end}
+.s .y u{grid-column:1/-1;margin-top:8px;font-weight:600;text-underline-offset:4px}
+.fav{position:absolute;right:12px;top:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff8f3;color:var(--noite);cursor:pointer;display:grid;place-items:center}
+.fav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}.fav[aria-pressed=true]{color:#c8264a}.fav[aria-pressed=true] svg{fill:currentColor;animation:pula .5s cubic-bezier(.3,1.9,.5,1)}@keyframes pula{0%{transform:scale(.4)}60%{transform:scale(1.35)}}
+.nt{margin-top:18px;font-size:16px;color:var(--suave)}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:93dvh;border-radius:30px 30px 0 0;background:var(--claro);color:var(--noite);overflow:auto}
+dialog[open]{animation:sobe .4s cubic-bezier(.2,1,.4,1)}@keyframes sobe{from{transform:translateY(60px);opacity:0}}dialog::backdrop{background:#16090ed9}
+@media (min-width:700px){dialog{margin:auto;border-radius:30px}}
+.dt{height:230px;display:grid;place-items:center;overflow:hidden}.dt img{height:218px;width:auto}
+.dc{padding:22px 24px 26px;display:grid;gap:14px}.dc h3{font-size:38px}
+.dc dl{margin:0;display:grid;gap:10px}.dc dt{font-weight:600}.dc dd{margin:0;color:var(--suave)}
+.x{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--noite);color:#fff;cursor:pointer;display:grid;place-items:center}
+::view-transition-group(foto){animation-duration:.45s}
+</style>
+<section class="mas" id="massagens"><div class="w"><h2>Seis jeitos de fazer uma pausa</h2><div class="gr" id="cards"></div><p class="nt">Preços de exemplo, para sessões de 60 minutos.</p></div></section>
+
+<style>
+.ses{background:var(--noite);color:#fff;position:relative}
+.ses .ft{position:relative;height:clamp(300px,46vw,620px);overflow:hidden}.ses .ft img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.ses .ft::after{content:"";position:absolute;inset:0;background:linear-gradient(#24131a,#24131a00 26%,#24131a00 72%,#24131a)}
+.ses .w{padding-block:clamp(48px,7vw,80px) 0}.ses .w.p{display:flex;flex-wrap:wrap;align-items:center;gap:36px 70px;padding-block:20px clamp(56px,8vw,96px)}
+.pas{list-style:none;margin:0;padding:0;flex:1.5 1 380px}.pas li{padding:18px 0;border-top:1px solid #ffffff30}.pas b{display:block;font-size:25px;font-weight:500;color:var(--coral)}.pas p{color:#f3dcd6;max-width:50ch}
+.d3{flex:1 1 280px;display:grid;place-items:center;perspective:900px;min-height:320px}
+.obj{position:relative;width:min(240px,58vw);aspect-ratio:1;transform-style:preserve-3d;animation:roda 8s ease-in-out infinite}
+@keyframes roda{0%,100%{transform:rotateY(-30deg) rotateX(10deg)}50%{transform:rotateY(30deg) rotateX(4deg) translateY(-10px)}}
+.obj>*{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%}.obj .l svg{width:66%;height:66%}
+.obj .o{transform-style:preserve-3d;animation:orb 16s linear infinite}@keyframes orb{to{transform:rotateY(360deg)}}
+.obj .o span{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;transform-style:preserve-3d}.obj .o b{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:var(--pele);color:var(--ameixa);animation:orb 16s linear infinite reverse;box-shadow:0 10px 24px #0006}.obj .o svg{width:28px;height:28px}
+</style>
+<section class="ses" id="sessao"><div class="w"><h2>Como é a sessão</h2></div>
+<div class="ft"><img src="img/ambiente.webp" width="1600" height="800" loading="lazy" alt="Pedras, velas acesas, toalhas enroladas, óleo e flores sobre madeira"></div>
+<div class="w p"><ol class="pas">
+<li class="rv"><b>Você chega e conta como está</b><p>Uma conversa curta: onde incomoda, que pressão prefere, se tem alguma condição de saúde.</p></li>
+<li class="rv"><b>Fica à vontade, sempre coberto</b><p>Você se deita em particular e se cobre com a toalha. Só a parte massageada fica descoberta.</p></li>
+<li class="rv"><b>Manda no ritmo</b><p>Mais forte, mais leve, silêncio ou conversa. É só falar, a qualquer momento.</p></li>
+<li class="rv"><b>Levanta sem pressa</b><p>Uns minutos deitado, um copo de água, e só depois volta para a rua.</p></li></ol>
+<div class="d3" aria-hidden="true"><div class="obj" id="obj"></div></div></div></section>
+
+<style>
+.age{background:var(--claro);padding-block:clamp(52px,8vw,96px)}
+.age .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 60px;align-items:start}.age h2{grid-column:1/-1}
+form{display:grid;gap:22px}fieldset{border:0;margin:0;padding:0}legend,label.t{font-weight:600;padding:0;margin-bottom:9px;display:block}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op button{min-height:48px;padding:6px 17px;border-radius:99px;border:1.5px solid #c9a9a0;background:none;color:var(--noite);font:500 17px Jost,sans-serif;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+.op button[aria-pressed=true]{background:var(--noite);border-color:var(--noite);color:#fff;transform:scale(1.03)}
+input{width:100%;min-height:54px;padding:12px 18px;border-radius:16px;border:1.5px solid #c9a9a0;background:#fff;color:var(--noite);font:400 18px Jost,sans-serif}input:focus{outline:3px solid var(--coral);outline-offset:0;box-shadow:none}
+.erro{animation:treme .4s}input.erro{border-color:#b3261e}@keyframes treme{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:54px;padding:0;border:0;background:none;color:inherit;font:600 18px Jost,sans-serif;text-align:left;cursor:pointer}
+.sw i{flex:none;width:64px;height:36px;border-radius:99px;background:#b99b95;padding:4px;transition:background .25s}.sw i::before{content:"";display:block;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004;transition:transform .5s cubic-bezier(.3,2,.5,.9)}
+.sw[aria-checked=true] i{background:var(--noite)}.sw[aria-checked=true] i::before{transform:translateX(28px)}
+.msg{background:var(--coral);border-radius:30px;padding:24px;position:sticky;top:84px}.msg h3{font-size:24px;margin-bottom:14px}
+.msg pre{margin:0;padding:16px 18px;border-radius:20px 20px 4px 20px;background:var(--claro);font:400 17px/1.45 Jost,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.seg{position:relative;overflow:hidden;width:100%;margin-top:14px;background:var(--noite);color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.seg::before{content:"";position:absolute;inset:0;background:#8c3a65;transform:scaleX(var(--p,0));transform-origin:0 0}.seg>*{position:relative}.seg.falta{background:#d9b3a3;color:var(--noite);touch-action:manipulation}
+.msg>p{font-size:16px;margin-top:12px}
+.cup{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;margin-top:14px;padding:8px 18px;border-radius:18px;border:2px dashed var(--noite);background:none;color:var(--noite);font:500 17px Jost,sans-serif;text-align:left;cursor:pointer}.cup.ok{background:var(--claro);border-style:solid}.cup b{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.roda{width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:g .7s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+</style>
+<section class="age" id="agendar"><div class="w"><h2>Escolha seu horário</h2>
+<form id="form" novalidate>
+<fieldset id="fm"><legend>Massagem</legend><div class="op" id="om"></div></fieldset>
+<fieldset><legend>Duração</legend><div class="op" id="ot"></div></fieldset>
+<fieldset id="fd"><legend>Dia</legend><div class="op" id="od"></div></fieldset>
+<fieldset id="fh"><legend>Período</legend><div class="op" id="oh"></div></fieldset>
+<div><label class="t" for="nome">Seu nome</label><input id="nome" autocomplete="given-name"></div>
+<button class="sw" id="sw" type="button" role="switch" aria-checked="false">É minha primeira massagem<i></i></button>
+</form>
+<div class="msg"><h3>Sua mensagem</h3><pre id="pv" aria-live="polite"></pre>
+<button class="cup" id="cup" type="button"></button>
+<button class="b seg falta" id="ir" type="button"></button><p>O horário só vale depois da confirmação no WhatsApp.</p></div>
+</div></section>
+
+<div id="extras"></div>
+
+<style>
+.ext{background:var(--claro);padding-block:clamp(44px,7vw,80px);border-top:1px solid #e7cfc4}.ext article{border-radius:24px;background:var(--pele);padding:22px}.ext article b{display:block;margin-top:8px}.ext iframe{width:100%;height:340px;border:0;border-radius:24px;margin-top:20px}.ext .eq{border-radius:24px;margin-top:20px}
+.duv{background:var(--pele);padding-block:clamp(52px,8vw,92px)}.duv .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px 60px}
+details{border-top:1.5px solid #24131a38}details:last-child{border-bottom:1.5px solid #24131a38}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:66px;padding:12px 0;font-weight:500;font-size:21px;line-height:1.25;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary svg{width:24px;height:24px;flex:none;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}details[open] summary svg{transform:rotate(45deg)}details p{padding:0 30px 20px 0;max-width:60ch}
+</style>
+<section class="duv" id="duvidas"><div class="w"><h2>Antes de vir</h2><div>
+<details open><summary>Quem deve falar com o médico antes?<svg><use href="#mais"/></svg></summary><p>Quem está grávida, tem câncer, trombose, problema no coração, nos rins ou de coagulação, usa anticoagulante, tem osteoporose, lesão recente, febre, ferida ou infecção na pele. Conte também ao profissional antes de começar.</p></details>
+<details><summary>Preciso tirar a roupa?<svg><use href="#mais"/></svg></summary><p>Fica a roupa íntima, e a toalha cobre o corpo o tempo todo. Se preferir ficar mais vestido, avise, que a massagem é adaptada.</p></details>
+<details><summary>Massagem dói?<svg><use href="#mais"/></svg></summary><p>Não precisa doer. A profunda usa mais força e pode deixar a região sensível no dia seguinte. Se incomodar, peça para aliviar na hora.</p></details>
+<details><summary>O que fazer antes da sessão?<svg><use href="#mais"/></svg></summary><p>Evite refeição pesada logo antes, chegue alguns minutos mais cedo e tire relógio e colares.</p></details>
+<details><summary>Qual massagem escolho na primeira vez?<svg><use href="#mais"/></svg></summary><p>A relaxante é um bom começo: toque lento, pressão leve a média. Se quiser, veja a sugestão no <a href="#corpo" style="color:inherit;font-weight:600">desenho do corpo</a>.</p></details>
+</div></div></section>
+</main>
+
+<style>
+footer{color:#fff;padding-block:clamp(52px,8vw,90px) 130px}footer h2{max-width:14ch;margin-bottom:26px}
+footer .pe{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:44px;padding-top:18px;border-top:1px solid #ffffff2e;font-size:16px;color:#dcc2bf}footer .pe>*{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+.demo{margin-top:10px;font-size:15px;color:#dcc2bf}
+.fixo{position:fixed;z-index:30;inset:auto 16px 16px;display:flex;justify-content:flex-end;gap:10px;pointer-events:none}.fixo>*{pointer-events:auto}
+.fixo .b{flex:1;box-shadow:0 8px 24px #0006;transition:transform .35s,opacity .35s}.fixo .b.some{transform:translateY(90px);opacity:0;pointer-events:none}
+.fab{position:relative;width:56px;height:56px;flex:none;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.fab.some{transform:scale(0)}
+.fab>button{position:absolute;inset:0;border:0;border-radius:50%;background:#fff;color:var(--noite);cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px #0006}.fab>button svg{width:28px;height:28px;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}.fab.ab>button svg{transform:rotate(45deg)}
+.fab div{position:absolute;right:0;bottom:66px;display:grid;gap:8px;justify-items:end;visibility:hidden}.fab.ab div{visibility:visible}
+.fab a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:99px;background:#fff;color:var(--noite);font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px #0005;opacity:0;transform:translateY(16px) scale(.9);transition:.3s cubic-bezier(.3,1.6,.5,1)}.fab.ab a{opacity:1;transform:none}
+@media (min-width:900px){.fixo .b{display:none}}
+</style>
+<footer id="contato"><div class="w"><h2>Reserve uma hora só para você</h2>
+<div class="ac"><a class="b" href="#agendar">Agendar</a><a class="b vidro zap" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#zap"/></svg>Tirar uma dúvida</a></div>
+<div class="pe"><span>Pausa Massagens</span><span>Atendimento exclusivamente terapêutico</span><a href="#massagens">Massagens</a><a href="privacidade.html">Privacidade</a></div>
+<p class="demo">Modelo de demonstração: nome, preços e cupom são de exemplo.</p></div></footer>
+
+<div class="fixo"><a class="b" id="fx" href="#agendar">Agendar</a><div class="fab" id="fab"><div><a class="zap" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#zap"/></svg>WhatsApp</a><a href="#corpo"><svg class="i"><use href="#lotus"/></svg>Qual combina comigo</a><a href="#duvidas"><svg class="i"><use href="#duv"/></svg>Dúvidas</a></div><button type="button" id="fabb" aria-expanded="false" aria-label="Mais opções"><svg><use href="#mais"/></svg></button></div></div>
+
+<dialog id="dlg" aria-labelledby="dh"><div class="dt" id="dt"><img id="di" alt=""></div><button class="x" type="button" aria-label="Fechar"><svg class="i" style="transform:rotate(45deg)"><use href="#mais"/></svg></button><div class="dc"><h3 id="dh"></h3><p id="dp"></p><div class="pres" id="ds"></div><dl id="dl"></dl><button class="b" type="button" id="da"></button></div></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lotus" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c2.600 2.800 3.800 5.600 3.800 8.300 0 3-1.300 5.800-3.800 8.200-2.500-2.400-3.800-5.200-3.800-8.200C8.200 8.600 9.400 5.800 12 3zM6.600 7.300c.200 4.600 1.300 8.400 3.700 11.900C6.200 18 4 14.800 3.800 9.100c1-.8 1.900-1.400 2.800-1.800zM17.400 7.300c-.2 4.600-1.300 8.400-3.700 11.900 4.100-1.200 6.300-4.400 6.500-10.100-1-.8-1.900-1.400-2.800-1.800zM2.600 13.300c1 3.900 3.200 6.200 6.900 7.400-4 .7-7.300-1-8.700-6.300.6-.5 1.200-.8 1.800-1.100zM21.400 13.300c-1 3.900-3.200 6.200-6.900 7.400 4 .7 7.300-1 8.700-6.300-.6-.5-1.200-.8-1.800-1.100z"/></symbol>
+<symbol id="gota" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c3.500 5 7 8.500 7 13a7 7 0 0 1-14 0c0-4.500 3.500-8 7-13z"/></symbol>
+<symbol id="cham" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 4 5.500 6.500 5.500 12.500a5.500 5.500 0 0 1-11 0C6.500 11 9 10 9 7c2 .5 3 2 3 4 1.500-2 1-6 0-9z"/></symbol>
+<symbol id="pedr" viewBox="0 0 24 24"><ellipse cx="12" cy="18" rx="9.500" ry="3.800" fill="currentColor"/><ellipse cx="12" cy="11.300" rx="6.800" ry="2.800" fill="currentColor"/><ellipse cx="12" cy="6" rx="4.200" ry="2" fill="currentColor"/></symbol>
+<symbol id="folh" viewBox="0 0 24 24"><path fill="currentColor" d="M20.500 3.500C10 3 4 8 4.500 16.500L3 21l2-.5 1.500-2.500c9 1 14.500-4 14-14.500zM8 16c2-4 5-6.500 8.500-8"/></symbol>
+<symbol id="mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+<symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cop" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="duv" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500v.1" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="cora" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10.200A4.200 4.200 0 0 1 12 7.200a4.200 4.200 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.900 9.900 0 0 0-8.500 15L2 22l5.200-1.400A9.900 9.900 0 1 0 12 2zm0 18a8.100 8.100 0 0 1-4.100-1.100l-.3-.2-3 .8.8-2.900-.2-.3A8.100 8.100 0 1 1 12 20z"/><path fill="currentColor" d="M8.900 7.200c-.2-.5-.4-.5-.6-.5h-.6a1.100 1.100 0 0 0-.8.4c-.3.3-1 1-1 2.400s1 2.800 1.200 3c.1.200 2 3.200 5 4.400 2.500 1 3 .8 3.500.7.600 0 1.800-.7 2-1.400s.3-1.300.2-1.400l-.6-.3-1.800-.9c-.3-.1-.5-.1-.7.2l-.8 1c-.1.200-.3.200-.6.100a6.900 6.900 0 0 1-3.500-3c-.2-.3 0-.4.100-.6l.5-.6.300-.5v-.4z"/></symbol>
+</defs></svg>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"HealthAndBeautyBusiness","name":"Pausa Massagens","url":"https://lukesitesbr.github.io/luke/massagem/","image":"https://lukesitesbr.github.io/luke/massagem/img/compartilhar.jpg","description":"Massagem relaxante, pedras quentes, profunda, drenagem linfática, trouxinhas de ervas e vela."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quem deve falar com o médico antes?","acceptedAnswer":{"@type":"Answer","text":"Quem está grávida, tem câncer, trombose, problema no coração, nos rins ou de coagulação, usa anticoagulante, tem osteoporose, lesão recente, febre, ferida ou infecção na pele."}},
+{"@type":"Question","name":"Preciso tirar a roupa?","acceptedAnswer":{"@type":"Answer","text":"Fica a roupa íntima, e a toalha cobre o corpo o tempo todo. Se preferir ficar mais vestido, avise."}},
+{"@type":"Question","name":"Massagem dói?","acceptedAnswer":{"@type":"Answer","text":"Não precisa doer. A profunda usa mais força e pode deixar a região sensível no dia seguinte."}},
+{"@type":"Question","name":"O que fazer antes da sessão?","acceptedAnswer":{"@type":"Answer","text":"Evite refeição pesada logo antes, chegue alguns minutos mais cedo e tire relógio e colares."}},
+{"@type":"Question","name":"Qual massagem escolho na primeira vez?","acceptedAnswer":{"@type":"Answer","text":"A relaxante é um bom começo: toque lento, pressão leve a média."}}]}]}
+</script>
+<script>
+{
+/* ===== TROQUE PELOS DADOS REAIS. Vazio = não aparece no site. ===== */
+const DADOS={
+  whatsapp:'',        // só números com 55 e DDD. Vazio = a pessoa escolhe o contato
+  cupom:['PAUSA10','10% na primeira sessão'], // [] = sem cupom
+  prazo:'',           // ex.: 'Respondemos em até 1 hora.'
+  googleAnalytics:'', // ex.: 'G-XXXXXXXXXX'
+  avaliacoes:[],      // ex.: {nome:'...',texto:'...'}
+  fotoEquipe:'',      // ex.: 'img/equipe.webp'
+  endereco:'', mapa:'' // mapa = link "Incorporar um mapa" do Google Maps
+};
+/* nome, imagem, cor do fundo, frase, pressão 1 a 5, como é, para quem, preço 60 e 90 min */
+const M={
+relax:['Relaxante','oleo','#e9a98a','Toque longo e lento, com óleo.',2,'Deslizamentos suaves no corpo inteiro, no mesmo ritmo do começo ao fim.','Cabeça cheia, sono ruim, primeira vez.',120,160],
+pedras:['Pedras quentes','pedras','#d98468','Calor que afrouxa antes da mão.',2,'Pedras aquecidas ficam apoiadas nas costas e também deslizam com óleo. A temperatura é testada antes.','Costas travadas e quem sente frio.',150,195],
+profunda:['Profunda','toalhas','#b9c3b0','Pressão firme, ponto por ponto.',5,'Polegares e antebraços trabalham devagar cada região dura. Você diz o limite.','Tensão no pescoço, nos ombros e depois do treino.',140,185],
+drena:['Drenagem linfática','flor','#c79bb0','Tão leve que parece carinho.',1,'Movimentos muito leves e ritmados, sempre na mesma direção. Não usa força.','Pernas pesadas e sensação de inchaço.',130,170],
+ervas:['Trouxinhas de ervas','ervas','#a9b48a','Calor úmido com cheiro de erva.',3,'Trouxinhas de pano com ervas são aquecidas no vapor e pressionadas sobre o corpo.','Cansaço no corpo todo e quem gosta de aromas.',150,195],
+vela:['Vela morna','vela','#e8c08f','A cera vira óleo na pele.',2,'Uma vela própria para massagem derrete em temperatura baixa e é usada morna, como óleo.','Pele seca e um dia para se mimar.',150,195]};
+const PT={
+cabeca:[50,6.700,'Cabeça cheia','relax','O ritmo lento e repetido ajuda a desligar.'],
+pescoco:[36,18.300,'Pescoço e ombros','profunda','Aqui a pressão firme e devagar costuma cair bem.'],
+costas:[50,29,'Meio das costas','ervas','Calor úmido e pressão média alcançam as costas inteiras.'],
+lombar:[50,41.500,'Lombar','pedras','O calor das pedras relaxa a região antes do toque.'],
+pernas:[63,64,'Pernas pesadas','drena','Toque leve no sentido do corpo, sem apertar.'],
+pes:[40,96.300,'Pés cansados','vela','Óleo morno nos pés, no fim de um dia em pé.']};
+const $=i=>document.getElementById(i),ic=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`,rs=n=>'R$ '+n;
+const pres=n=>`<span>Pressão</span>${[1,2,3,4,5].map(k=>`<i class="${k<=n?'ch':''}"></i>`).join('')}`;
+const zapU=t=>(DADOS.whatsapp?'https://wa.me/'+DADOS.whatsapp:'https://api.whatsapp.com/send')+'?text='+encodeURIComponent(t);
+document.documentElement.classList.add('js');
+document.querySelectorAll('.zap').forEach(a=>a.href=zapU('Olá! Vi o site e tenho uma dúvida sobre as massagens.'));
+
+/* mapa do corpo */
+Object.entries(PT).forEach(([k,p],n)=>{const b=document.createElement('button');b.type='button';b.className='pt';b.style.cssText=`left:${p[0]}%;top:${p[1]}%`;b.ariaLabel=p[2];b.dataset.k=k;$('fig').append(b)});
+function sug(k){const p=PT[k],m=M[p[3]];$('fig').querySelectorAll('.pt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+$('res').innerHTML=`<div class="t" style="background:${m[2]}"><img src="img/${m[1]}.webp" width="560" height="560" alt=""><div style="padding-bottom:14px"><small style="color:inherit">${p[2]}</small><h3>${m[0]}</h3></div></div><div class="d" style="padding-top:18px"><p>${p[4]}</p><div class="pres">${pres(m[4])}</div><button class="b" type="button" data-e="${p[3]}">Escolher essa</button></div>`}
+$('fig').addEventListener('click',e=>{const b=e.target.closest('.pt');if(b){sug(b.dataset.k);$('res').scrollIntoView({block:'nearest'})}});
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)esc_(b.dataset.e)});sug('pescoco');
+
+/* cartões */
+$('cards').innerHTML=Object.entries(M).map(([k,m])=>`<article class="s rv"><button class="ab" type="button" data-k="${k}"><div class="q" style="background:${m[2]}"><img src="img/${m[1]}.webp" width="560" height="560" loading="lazy" alt="${{oleo:'Frasco de óleo de massagem',pedras:'Três pedras escuras empilhadas',toalhas:'Toalhas claras enroladas',flor:'Flor branca de miolo amarelo',ervas:'Trouxinha de pano com ervas',vela:'Vela acesa'}[m[1]]}"></div><div class="y"><h3>${m[0]}</h3><b>${rs(m[7])}</b><p>${m[3]}</p><u>Como é</u></div></button><button class="fav" type="button" aria-pressed="false" aria-label="Favoritar ${m[0]}"><svg><use href="#cora"/></svg></button></article>`).join('');
+
+/* ícone 3D em órbita */
+{let h='';for(let k=0;k<5;k++)h+=`<div style="background:${k==4?'#f08a62':'#a84c30'};transform:translateZ(${k*4-34}px)"></div>`;
+for(let k=0;k<10;k++)h+=`<div class="l" style="color:${k==9?'#fff8f3':'#c9a59a'};transform:translateZ(${k*2.4-10}px)"><svg><use href="#lotus"/></svg></div>`;
+h+='<div class="o">'+['gota','cham','pedr','folh'].map((n,k)=>`<span style="transform:rotateY(${k*90}deg) translateZ(min(165px,38vw)) rotateY(${-k*90}deg)"><b><svg><use href="#${n}"/></svg></b></span>`).join('')+'</div>';$('obj').innerHTML=h}
+
+/* agendamento */
+const st={m:'',t:60,d:'',h:'',p:false,c:false};let ocup=false;
+const DS=['dom','seg','ter','qua','qui','sex','sáb'],dias=[];for(let k=1;dias.length<6;k++){const d=new Date();d.setDate(d.getDate()+k);if(d.getDay()&&!["25/12","1/1"].includes(`${d.getDate()}/${d.getMonth()+1}`))dias.push(`${DS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`)}
+const ops=(id,arr,key)=>{$(id).innerHTML=arr.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=key=='t'?+b.dataset.v:b.dataset.v;pinta()})};
+ops('om',Object.entries(M).map(([k,m])=>[k,m[0]]),'m');ops('ot',[[60,'60 min'],[90,'90 min']],'t');ops('od',dias.map(d=>[d,d]),'d');ops('oh',['Manhã','Tarde','Noite'].map(h=>[h,h]),'h');
+const nome=()=>$('nome').value.trim();
+const falta=()=>!st.m?['Escolha a massagem','fm']:!st.d?['Escolha o dia','fd']:!st.h?['Escolha o período','fh']:!nome()?['Falta o seu nome','nome']:null;
+const texto=()=>`Olá! Quero agendar uma massagem.\n\nMassagem: ${st.m?M[st.m][0]:'…'}\nDuração: ${st.t} min${st.m?` (${rs(M[st.m][st.t==60?7:8])})`:''}\nDia: ${st.d||'…'}\nPeríodo: ${st.h||'…'}\nNome: ${nome()||'…'}${st.p?'\nÉ minha primeira massagem.':''}${st.c?`\nCupom: ${DADOS.cupom[0]}`:''}`;
+function pinta(){[['om','m'],['ot','t'],['od','d'],['oh','h']].forEach(([i,k])=>$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==st[k])));$('sw').setAttribute('aria-checked',st.p);$('pv').textContent=texto();
+if(!ocup){const f=falta();$('ir').classList.toggle('falta',!!f);$('ir').innerHTML=`<span>${f?f[0]:'Segure para confirmar'}</span>`}
+try{sessionStorage.setItem('pausa',JSON.stringify({...st,n:$('nome').value}))}catch(_){}}
+try{const r=JSON.parse(sessionStorage.getItem('pausa')||'null');if(r){$('nome').value=r.n||'';if(M[r.m])st.m=r.m;st.t=r.t==90?90:60;if(dias.includes(r.d))st.d=r.d;st.h=r.h||'';st.p=!!r.p;st.c=!!r.c}}catch(_){}
+$('nome').addEventListener('input',pinta);$('sw').addEventListener('click',()=>{st.p=!st.p;pinta()});$('form').addEventListener('submit',e=>e.preventDefault());
+function esc_(k){st.m=k;pinta();$('agendar').scrollIntoView()}
+/* segurar para confirmar */
+const ir=$('ir');let t0=0,raf=0,cheio=false;
+const solta=()=>{cancelAnimationFrame(raf);t0=0;cheio=false;ir.style.setProperty('--p',0)};
+const anda=()=>{const p=Math.min(1,(performance.now()-t0)/900);ir.style.setProperty('--p',p);if(p<1)raf=requestAnimationFrame(anda);else{cheio=true;ir.firstChild.textContent='Pronto, pode soltar'}};
+function avisa(){const f=falta();if(!f)return false;const c=$(f[1]);c.classList.remove('erro');void c.offsetWidth;c.classList.add('erro');setTimeout(()=>c.classList.remove('erro'),500);c.scrollIntoView({block:'center'});if(f[1]=='nome')c.focus({preventScroll:true});return true}
+function envia(){ocup=true;const a=document.createElement('a');a.href=zapU(texto());a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();ir.innerHTML='<span class="roda"></span><span>Abrindo o WhatsApp</span>';setTimeout(()=>ir.innerHTML=ic('ck')+'<span>Pedido pronto</span>',900);setTimeout(()=>{ocup=false;solta();pinta();location.href='obrigado.html'},2200)}
+ir.addEventListener('pointerdown',e=>{if(ocup||falta())return;e.preventDefault();try{ir.setPointerCapture(e.pointerId)}catch(_){}t0=performance.now();anda()});
+ir.addEventListener('pointerup',()=>{if(ocup||!t0)return;if(cheio){cancelAnimationFrame(raf);envia()}else{solta();ir.firstChild.textContent='Segure até encher a barra'}});
+ir.addEventListener('pointercancel',()=>{if(!ocup){solta();pinta()}});ir.addEventListener('contextmenu',e=>e.preventDefault());
+ir.addEventListener('click',e=>{if(ocup||avisa())return;if(e.detail===0)envia()});
+/* cupom */
+{const b=$('cup');if(!DADOS.cupom.length)b.hidden=true;else{const h=()=>b.innerHTML=`<span>${DADOS.cupom[1]}</span><b>${DADOS.cupom[0]} ${ic('cop')}</b>`;h();let t;b.addEventListener('click',()=>{try{navigator.clipboard.writeText(DADOS.cupom[0]).catch(()=>{})}catch(_){}st.c=true;pinta();b.classList.add('ok');b.innerHTML=`<span>Copiado! Já está na mensagem.</span>${ic('ck')}`;clearTimeout(t);t=setTimeout(()=>{b.classList.remove('ok');h()},1000)})}}
+
+/* cartão que cresce */
+const dlg=$('dlg');let at,orig;const mv=matchMedia('(prefers-reduced-motion:reduce)');
+function troca(a,b,fn){if(!document.startViewTransition||mv.matches){fn();return}a.style.viewTransitionName='foto';const t=document.startViewTransition(()=>{a.style.viewTransitionName='';fn();b.style.viewTransitionName='foto'});t.finished.finally(()=>b.style.viewTransitionName='')}
+$('cards').addEventListener('click',e=>{const f=e.target.closest('.fav');if(f){f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!='true');return}const c=e.target.closest('.ab');if(!c)return;at=c.dataset.k;orig=c.querySelector('.q');const m=M[at];
+troca(orig,$('dt'),()=>{$('dt').style.background=m[2];$('di').src=`img/${m[1]}.webp`;$('di').alt='';$('dh').textContent=m[0];$('dp').textContent=m[5];$('ds').innerHTML=pres(m[4]);$('dl').innerHTML=`<div><dt>Combina com</dt><dd>${m[6]}</dd></div><div><dt>Valores de exemplo</dt><dd>60 min ${rs(m[7])}, 90 min ${rs(m[8])}</dd></div>`;$('da').textContent='Escolher essa';dlg.showModal();dlg.scrollTop=0})});
+const fecha=()=>troca($('dt'),orig,()=>dlg.close());dlg.querySelector('.x').addEventListener('click',fecha);dlg.addEventListener('click',e=>{if(e.target===dlg)fecha()});$('da').addEventListener('click',()=>{dlg.close();esc_(at)});
+
+/* botão + */
+const fab=$('fab'),abre=v=>{fab.classList.toggle('ab',v);$('fabb').setAttribute('aria-expanded',v)};$('fabb').addEventListener('click',()=>abre(!fab.classList.contains('ab')));addEventListener('click',e=>{if(e.target.closest('#fab a')||!fab.contains(e.target))abre(false)});addEventListener('keydown',e=>{if(e.key=='Escape')abre(false)});
+
+/* dados reais, só quando preenchidos */
+{const es=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let h='';if(DADOS.prazo){$('prazo').hidden=false;$('prazo').textContent=DADOS.prazo}
+if(DADOS.avaliacoes.length)h+=`<section class="ext"><div class="w"><h2>Quem já veio</h2><div class="gr">${DADOS.avaliacoes.map(a=>`<article><p>${es(a.texto)}</p><b>${es(a.nome)}</b></article>`).join('')}</div></div></section>`;
+if(DADOS.fotoEquipe)h+=`<section class="ext"><div class="w"><h2>Quem atende</h2><img class="eq" src="${es(DADOS.fotoEquipe)}" alt="Equipe" loading="lazy"></div></section>`;
+if(DADOS.endereco||DADOS.mapa)h+=`<section class="ext"><div class="w"><h2>Como chegar</h2><p>${es(DADOS.endereco)}</p>${DADOS.mapa?`<iframe loading="lazy" title="Mapa" src="${es(DADOS.mapa)}"></iframe>`:''}</div></section>`;$('extras').innerHTML=h}
+if(DADOS.googleAnalytics)addEventListener('load',()=>setTimeout(()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+DADOS.googleAnalytics;document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',DADOS.googleAnalytics)},1500));
+
+/* rolar, menu e botão fixo */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const nav=[...document.querySelectorAll('.barra a')],cx=document.querySelector('.barra div');
+const ia=new IntersectionObserver(es=>es.forEach(e=>{const a=nav.find(n=>n.hash=='#'+e.target.id);a.classList.toggle('on',e.isIntersecting);if(e.isIntersecting)cx.scrollTo({left:a.offsetLeft-cx.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}),{rootMargin:'-45% 0px -54% 0px'});nav.forEach(a=>ia.observe(document.querySelector(a.hash)));
+const vis={},ix=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);$('fx').classList.toggle('some',!!(vis.inicio||vis.agendar||vis.contato||vis.corpo));fab.classList.toggle('some',!!(vis.agendar||vis.corpo))},{threshold:.1});['inicio','corpo','agendar','contato'].forEach(i=>ix.observe($(i)));
+pinta();
+}
+</script>
+</body>
+</html>
